@@ -1,0 +1,7328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard WMS</title>
+
+<script src="especialidades.js"></script>
+<script src="dados.js"></script>
+
+<style>
+
+body{
+    font-family:Segoe UI, Arial, sans-serif;
+    background:#f4f6f9;
+    padding:15px;
+    margin:0;
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(180px,1fr));
+    gap:10px;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,.10);
+    transition:all .25s ease;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 10px 25px rgba(37,99,235,.25);
+}
+
+.card h3{
+    margin:0 0 12px 0;
+    font-size:16px;
+    text-align:center;
+    font-weight:700;
+    min-height:48px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.valor{
+    font-size:36px;
+    font-weight:bold;
+    text-align:center;
+}
+
+.azul{color:#2563eb;}
+.verde{color:#16a34a;}
+.vermelho{color:#dc2626;}
+.laranja{color:#ea580c;}
+.roxo{color:#7c3aed;}
+
+.secao{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    border:1px solid #e5e7eb;
+    box-shadow:0 4px 15px rgba(15,45,92,.08);
+    transition:all .25s ease;
+}
+
+.secao h2{
+    margin:0 0 20px 0;
+    font-size:20px;
+    font-weight:800;
+    color:#0f2d5c;
+    border-bottom:3px solid #2563eb;
+    padding-bottom:8px;
+}
+
+.secao:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 30px rgba(15,45,92,.15);
+}
+
+.cabecalho{
+    background:linear-gradient(135deg,#0f2d5c,#2563eb);
+    padding:15px 20px;
+    border-radius:12px;
+    margin-bottom:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+
+.topoTitulo{
+    display:flex;
+    align-items:flex-start;
+    gap:15px;
+}
+
+.logoPrezunic{
+    width:85px;
+    height:85px;
+    object-fit:contain;
+}
+
+.tituloSistema h1{
+    margin:0;
+    font-size:34px;
+    font-weight:800;
+    color:white;
+    letter-spacing:1px;
+}
+
+.subtitulo{
+    margin-top:5px;
+    font-size:18px;
+    font-weight:800;
+    color:#dbeafe;
+}
+
+#dataOperacao{
+    margin-top:8px;
+    font-size:14px;
+    color:white;
+    font-weight:600;
+}
+
+#horaAtual{
+    margin-top:8px;
+    font-size:14px;
+    color:#fbbf24;
+    font-weight:700;
+}
+
+#turnoAtual{
+    margin-top:5px;
+    font-size:16px;
+    font-weight:700;
+    color:#4ade80;
+}
+
+#ultimaAtualizacao{
+    margin-top:5px;
+    font-size:14px;
+    font-weight:700;
+    color:white;
+}
+
+#tbLojas tbody tr{
+    transition:all .20s ease;
+}
+
+#tbLojas tbody tr:hover{
+    background:#eff6ff;
+}
+
+.linha-meio{
+    display:grid;
+    grid-template-columns:60% 38%;
+    gap:30px;
+    margin-top:30px;
+    margin-bottom:30px;
+}
+
+.secao h2::before{
+    content:"";
+    display:inline-block;
+    width:6px;
+    height:22px;
+    background:#2563eb;
+    border-radius:10px;
+    margin-right:10px;
+    vertical-align:middle;
+}
+
+.colaboradores{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.colaborador-box{
+    background:#f3f4f6;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.filtros-topo{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.btnTurno{
+    border:none;
+    background:#e5e7eb;
+    padding:10px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+
+    transition:all .25s ease;
+}
+
+.btnTurno:hover{
+    background:#d1d5db;
+    transform:translateY(-2px);
+    box-shadow:0 5px 15px rgba(37,99,235,.25);
+}
+
+.btnTurno.ativo{
+    background:#2563eb;
+    color:white;
+}
+
+.numero{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.setor{
+    margin-bottom:8px;
+    padding:8px;
+    border-radius:10px;
+    transition:all .25s ease;
+}
+
+.setor:hover{
+    transform:translateY(-4px);
+    background:#f8fafc;
+    box-shadow:0 8px 20px rgba(37,99,235,.15);
+}
+
+
+.setor-header{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+.barra{
+    width:100%;
+    height:16px;
+    background:#e5e7eb;
+    border-radius:8px;
+    overflow:hidden;
+}
+
+.preenchimento{
+    height:100%;
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    padding-right:8px;
+    color:white;
+    font-weight:bold;
+    font-size:12px;
+    transition:.3s;
+    white-space:nowrap;
+}
+
+.setor:hover .preenchimento{
+    filter:brightness(1.15);
+    box-shadow:0 0 10px rgba(255,255,255,.4);
+}
+
+.cabecalho{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:10px;
+}
+
+.nicContainer{
+display:flex;
+align-items:flex-end;
+justify-content:center;
+padding-right:15px;
+}
+
+.logoNic{
+    height:120px;
+    width:auto;
+    object-fit:contain;
+}
+
+#dataHoraAtual{
+    color:#6b7280;
+    font-size:14px;
+    font-weight:500;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(8,1fr);
+    gap:10px;
+}
+
+.linhaExtracao{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:8px;
+    font-size:14px;
+}
+
+.linhaExtracao strong{
+    font-size:22px;
+    color:#ea580c;
+}
+
+.lojaCritica{
+    background:#fee2e2;
+    border-left:5px solid #dc2626;
+    padding:10px;
+    border-radius:8px;
+    transition:all .25s ease;
+}
+
+.lojaCritica:hover{
+    transform:translateX(6px);
+    box-shadow:0 8px 20px rgba(220,38,38,.20);
+}
+
+.num{
+    text-align:right;
+    font-weight:600;
+}
+
+.percentual{
+font-weight:bold;
+text-align:center;
+
+}
+
+.textoLoja{
+    font-weight:600;
+    color:#111827;
+}
+
+.inicial{
+    font-weight:bold;
+    color:#111827;
+}
+
+.pendente{
+    color:#dc2626;
+    font-weight:bold;
+}
+
+.separado{
+    color:#16a34a;
+    font-weight:bold;
+}
+
+.percentual{
+    font-weight:bold;
+    text-align:center;
+}
+
+.topoTitulo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logoPrezunic{
+    width:80px;
+    height:80px;
+    object-fit:contain;
+}
+
+#filtroTurno{
+    padding:10px;
+    margin-bottom:15px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#1f2937;
+    color:white;
+    padding:12px;
+    font-size:15px;
+}
+
+td{
+    padding:4px 8px;
+    border-bottom:1px solid #e5e7eb;
+    text-align:center;
+    vertical-align:middle;
+}
+
+th{
+    text-align:center;
+}
+
+.colEsquerda{
+    text-align:left !important;
+    padding-left:15px;
+}
+
+#tbColaboradores tbody tr:hover{
+    background:#eff6ff;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    z-index:9999;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.5);
+}
+
+    .modal-content{
+    width:1300px;
+    max-width:95%;
+    background:#fff;
+    margin:3% auto;
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.modal-header{
+    background:#2563eb;
+    color:white;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.modal-header span{
+    cursor:pointer;
+    font-size:24px;
+}
+
+.modal-body{
+    padding:15px;
+    max-height:70vh;
+    overflow:auto;
+}
+
+.card-click{
+    cursor:pointer;
+}
+
+/* NÃO INICIADA */
+@keyframes statusPiscar {
+
+    0% { opacity:1; }
+
+    50% { opacity:0.5; }
+
+    100% { opacity:1; }
+
+}
+
+/* EM ANDAMENTO */
+@keyframes statusAndamento {
+
+    0%{
+        transform:translateX(0);
+    }
+
+    20%{
+        transform:translateX(448px);
+    }
+
+    40%{
+        transform:translateX(0);
+        opacity:1;
+    }
+
+    45%{
+        transform:translateX(0);
+        opacity:.2;
+    }
+
+    50%{
+        transform:translateX(0);
+        opacity:1;
+        text-shadow:
+            0 0 8px #fff,
+            0 0 20px #fff;
+    }
+
+    70%{
+        transform:translateX(-448px);
+    }
+
+    90%{
+        transform:translateX(0);
+        opacity:1;
+    }
+
+    95%{
+        transform:translateX(0);
+        opacity:.2;
+    }
+
+    100%{
+        transform:translateX(0);
+        opacity:1;
+        text-shadow:
+            0 0 8px #fff,
+            0 0 20px #fff;
+    }
+
+}
+
+#textoStatus{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:15px;
+}
+
+/* FINALIZADA */
+@keyframes statusFinalizada {
+
+    0%{
+        letter-spacing:2px;
+        text-shadow:none;
+    }
+
+    50%{
+        letter-spacing:6px;
+        text-shadow:
+        0 0 8px #fff,
+        0 0 20px #fff;
+    }
+
+    100%{
+        letter-spacing:2px;
+        text-shadow:none;
+    }
+
+}
+
+.status-nao-iniciada{
+    animation:statusPiscar 1.5s infinite;
+}
+
+.status-andamento{
+    animation:statusAndamento 20s infinite;
+}
+
+.status-finalizada{
+    animation:statusFinalizada 4s infinite;
+}
+
+.status-finalizada{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+}
+
+.ladoEsquerdo{
+    display:inline-block;
+    animation:entrarEsquerda 8s infinite;
+}
+
+.ladoDireito{
+    display:inline-block;
+    animation:entrarDireita 8s infinite;
+}
+
+.menuHamburguer{
+    position:absolute;
+    right:15px;
+    top:268px;
+    z-index:99999;
+}
+
+.menuDropdown{
+    display:none;
+    position:absolute;
+    right:55px;
+    top:0;
+    min-width:240px;
+    background:white;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+    overflow:hidden;
+}
+
+.btnHamburguer{
+    width:44px;
+    height:44px;
+    border:none;
+    border-radius:10px;
+    background:white;
+    color:#2563eb;
+    font-size:22px;
+    cursor:pointer;
+    font-weight:bold;
+    box-shadow:0 2px 8px rgba(0,0,0,.15);
+    transition:.3s;
+}
+
+.btnHamburguer:hover{
+    transform:scale(1.08);
+}
+
+.menuDropdown button{
+    width:100%;
+    border:none;
+    background:white;
+    padding:16px;
+    text-align:left;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:600;
+    transition:.2s;
+}
+
+.menuDropdown button:hover{
+    background:#dbeafe;
+    color:#2563eb;
+    padding-left:22px;
+    font-weight:700;
+}
+
+.areaPergunta{
+
+    display:flex;
+    gap:10px;
+
+    padding:15px;
+
+    background:#0f2d5c;
+
+}
+
+.areaPergunta input{
+    flex:1;
+    border:none;
+    border-radius:30px;
+    padding:14px 18px;
+    font-size:15px;
+    background:white;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+
+.areaPergunta button{
+    width:48px;
+    height:48px;
+    border:none;
+    border-radius:50%;
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #3b82f6
+    );
+    color:white;
+    cursor:pointer;
+    font-size:20px;
+    box-shadow:0 4px 12px rgba(37,99,235,.35);
+}
+
+.statusAtivo,
+.statusInativo{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-weight:bold;
+    justify-content:flex-start;
+}
+
+.statusAtivo{
+    color:#16a34a;
+}
+
+.statusInativo{
+    color:#6b7280;
+}
+
+.bolinhaVerde{
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    background:#22c55e;
+    border:1px solid #166534;
+    flex-shrink:0;
+}
+
+.bolinhaVermelha{
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    background:#ef4444;
+    border:1px solid #991b1b;
+    flex-shrink:0;
+}
+
+.ledStatus{
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:#86efac;
+    display:inline-block;
+    margin:0 15px;
+
+    box-shadow:
+        0 0 10px #bbf7d0,
+        0 0 20px #86efac,
+        0 0 30px #22c55e;
+}
+
+@keyframes pulsarLed{
+
+    0%{
+        transform:scale(1);
+        opacity:.6;
+    }
+
+    50%{
+        transform:scale(1.4);
+        opacity:1;
+    }
+
+    100%{
+        transform:scale(1);
+        opacity:.6;
+    }
+
+}
+
+.ledStatus:first-child{
+    animation:pulsarLed 1.2s infinite;
+}
+
+.ledStatus:last-child{
+    animation:pulsarLed 1.2s infinite .6s;
+}
+
+@keyframes entrarEsquerda{
+
+0%{
+    transform:translateX(-600px);
+    opacity:0;
+}
+
+    40%{
+        transform:translateX(0);
+        opacity:1;
+    }
+
+60%{
+    transform:translateX(0) scale(1.15);
+    opacity:1;
+    margin-right:15px;
+
+    text-shadow:
+        0 0 8px #fff,
+        0 0 20px #fff,
+        0 0 35px #fff;
+}
+
+75%{
+    transform:translateX(0) scale(1);
+    opacity:1;
+
+    text-shadow:
+        0 0 8px #fff,
+        0 0 20px #fff;
+}
+
+100%{
+    transform:translateX(-600px);
+    opacity:0;
+}
+
+}
+
+@keyframes entrarDireita{
+
+0%{
+    transform:translateX(600px);
+    opacity:0;
+}
+    40%{
+        transform:translateX(0);
+        opacity:1;
+    }
+
+60%{
+    transform:translateX(0) scale(1.15);
+    opacity:1;
+    margin-left:15px;
+
+    text-shadow:
+        0 0 8px #fff,
+        0 0 20px #fff,
+        0 0 35px #fff;
+}
+
+75%{
+    transform:translateX(0) scale(1);
+    opacity:1;
+
+    text-shadow:
+        0 0 8px #fff,
+        0 0 20px #fff;
+}
+
+100%{
+    transform:translateX(600px);
+    opacity:0;
+}
+
+}
+
+#loadingScreen{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(135deg,#0f2d5c,#2563eb);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:999999;
+}
+
+.logoLoading{
+    width:220px;
+    animation:pulsarLogo 1.5s infinite;
+}
+
+#textoLoading{
+    margin-top:25px;
+    color:white;
+    font-size:30px;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+.paulinhoMini{
+
+    position:absolute;
+
+    top:268px;
+    right:70px;
+
+    z-index:9999;
+
+}
+
+.paulinhoMini input{
+
+    width:330px;
+    height:42px;
+
+    border:none;
+    border-radius:25px;
+
+    padding:0 20px;
+
+    background:white;
+
+    font-size:14px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    box-shadow:0 2px 10px rgba(0,0,0,.15);
+
+}
+
+.mensagemPaulinho{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    margin:12px 0;
+}
+
+.avatarPaulinho{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid #2563eb;
+    flex-shrink:0;
+}
+
+
+.paulinhoMini input:hover{
+
+    box-shadow:0 6px 15px rgba(37,99,235,.30);
+
+}
+
+#painelPaulinho{
+
+    position:fixed;
+    top:0;
+    right:-450px;
+
+    width:420px;
+    height:100%;
+
+    background:#0f2d5c;
+
+    z-index:999999;
+
+    transition:.4s ease;
+
+    display:flex;
+    flex-direction:column;
+
+    box-shadow:
+    -10px 0 30px rgba(0,0,0,.25);
+
+}
+
+#painelPaulinho.aberto{
+
+    right:0;
+
+}
+
+.cabecalhoPaulinho{
+    background:linear-gradient(
+        135deg,
+        #1d4ed8,
+        #2563eb,
+        #3b82f6
+    );
+    color:white;
+    padding:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-weight:700;
+    font-size:22px;
+}
+
+
+.cabecalhoPaulinho button{
+
+    background:none;
+    border:none;
+
+    color:white;
+
+    font-size:24px;
+
+    cursor:pointer;
+
+}
+
+#chatPaulinho{
+    flex:1;
+    overflow-y:auto;
+    padding:16px;
+    background:linear-gradient(
+        180deg,
+        #14366e,
+        #0f2d5c
+    );
+}
+
+.msgBot{
+
+    background:#1e3a8a;
+
+    color:white;
+
+    padding:12px;
+
+    border-radius:12px;
+
+    margin-bottom:12px;
+
+}
+
+.msgUsuario{
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #3b82f6
+    );
+    color:white;
+    padding:14px 18px;
+    border-radius:18px 18px 4px 18px;
+    margin:12px 0;
+    width:fit-content;
+    max-width:85%;
+    margin-left:auto;
+    box-shadow:0 6px 15px rgba(37,99,235,.35);
+}
+
+
+.msgPaulinho{
+    background:white;
+    color:#111827;
+    padding:14px 18px;
+    border-radius:18px 18px 18px 4px;
+    margin:12px 0;
+    width:fit-content;
+    max-width:85%;
+    box-shadow:0 4px 12px rgba(0,0,0,.20);
+    border:none;
+}
+
+.ledStatus:first-child{
+    animation:pulsarLed 1.2s infinite;
+}
+
+.ledStatus:last-child{
+    animation:pulsarLed 1.2s infinite .6s;
+}
+
+@keyframes pulsarLogo{
+
+    0%{
+        transform:scale(1);
+        opacity:.8;
+    }
+
+    50%{
+        transform:scale(1.15);
+        opacity:1;
+        filter:drop-shadow(0 0 20px white);
+    }
+
+    100%{
+        transform:scale(1);
+        opacity:.8;
+    }
+
+}
+
+#notificacaoPaulinho{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    z-index:999999;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loadingScreen">
+
+    <img src="prezunic.png" class="logoLoading">
+
+    <div id="textoLoading">
+        Atualizando Dashboard...
+    </div>
+
+</div>
+
+<div class="cabecalho">
+
+    <div class="tituloSistema">
+
+        <div class="topoTitulo">
+            <img src="prezunic.png" class="logoPrezunic">
+            <h1>MONITORAMENTO OPERACIONAL WMS</h1>
+        </div>
+
+        <div class="subtitulo">
+            Centro de Distribuição B50
+        </div>
+
+        <div id="dataOperacao"></div>
+        <div id="ultimaAtualizacao"></div>
+        <div id="horaAtual"></div>
+	<div id="turnoAtual"></div>
+        
+    </div>
+
+</div>
+
+<div class="menuHamburguer">
+
+    <button onclick="toggleMenu()"
+            class="btnHamburguer">
+        ☰
+    </button>
+
+    <div id="menuDropdown"
+         class="menuDropdown">
+
+        <button onclick="abrirAnaliseOTs()">
+            📊 Análise de OT's
+        </button>
+
+        <button onclick="abrirAnaliseSobras()">
+            📦 Análise de Sobras
+        </button>
+
+<button onclick="abrirAnaliseSetor()">
+    📊 Análise por Setor
+</button>
+
+
+        <button onclick="abrirAnaliseLojas()">
+            🏪 Análise de Lojas
+        </button>
+
+	<button onclick="abrirColaboradores()">
+            👷 Colaboradores
+	</button>
+
+	<button onclick="abrirExtracaoAtacado()">
+	    🚚 Extração Atacado
+	</button>
+
+	<button onclick="abrirDemandaOperacional()">
+            ⚙️ Demanda Operacional
+        </button>
+
+    </div>
+
+</div>
+
+<div class="paulinhoMini">
+
+    <input
+        type="text"
+        id="inputPaulinho"
+        placeholder="🤖 Pergunte ao Paulinho..."
+        onclick="abrirPaulinho()"
+        readonly
+    >
+
+</div>
+
+<div class="filtros-topo">
+
+    <button class="btnTurno ativo"
+            onclick="filtrarTurno('TODOS', this)">
+        Todos
+    </button>
+
+    <button class="btnTurno" onclick="filtrarTurno('MANHA', this)">
+        Manhã
+    </button>
+
+    <button class="btnTurno" onclick="filtrarTurno('TARDE', this)">
+        Tarde
+    </button>
+
+    <button class="btnTurno" onclick="filtrarTurno('NOITE', this)">
+        Noite
+    </button>
+
+</div>
+
+<div id="statusOperacao"
+style="
+margin-bottom:15px;
+text-align:center;
+padding:15px;
+border-radius:10px;
+color:white;
+font-size:22px;
+font-weight:bold;
+background:#2563eb;
+">
+
+    <div id="textoStatus"></div>
+
+</div>
+
+</div>
+
+<div class="cards">
+
+   <div class="card card-click"
+     onclick="abrirQuantidadeInicial()">
+
+    <h3>Quantidade Inicial</h3>
+
+    <div id="quantidadeInicial"
+         class="valor azul"></div>
+
+</div>
+
+    <div class="card">
+        <h3>Volume Separado</h3>
+        <div id="volumePicking" class="valor verde"></div>
+    </div>
+
+<div class="card">
+    <h3>Volume Pendente</h3>
+    <div id="volumePendente" class="valor vermelho"></div>
+</div>
+
+<div class="card card-click"
+     onclick="abrirVolumeAtrasado()">
+
+    <h3>Volume Atrasado</h3>
+
+    <div id="volumeAtrasado" class="valor laranja"></div>
+
+</div>
+
+    <div class="card">
+        <h3>OT's<br>Pendentes</h3>
+        <div id="otsPendentes" class="valor vermelho"></div>
+    </div>
+
+<div class="card card-click"
+     onclick="abrirExtracao()">
+
+    <h3>Volume Extração</h3>
+
+    <div class="linhaExtracao">
+        <span>📦 Caixas</span>
+        <strong id="extracaoCaixas">0</strong>
+    </div>
+
+    <div class="linhaExtracao">
+        <span>🟫 Paletes</span>
+        <strong id="extracaoPaletes">0</strong>
+    </div>
+</div>
+
+<div class="card card-click"
+     onclick="abrirArmazenagem()">
+
+    <h3>OT's<br>Armazenagem</h3>
+
+    <div id="volumeArmazenagem"
+         class="valor roxo"></div>
+
+</div>
+
+    <div class="card">
+        <h3>% Conclusão</h3>
+        <div id="percentual" class="valor azul"></div>
+    </div>
+
+</div>
+
+<div class="linha-meio">
+
+    <div class="secao">
+        <h2>Volume por Setor</h2>
+        <div id="setores"></div>
+    </div>
+
+    <div class="secao">
+        <h2>Lojas Críticas</h2>
+        <div id="lojasCriticas"></div>
+    </div>
+
+</div>
+
+<div class="secao">
+    <h2>Análise por Loja</h2>
+
+    <table id="tbLojas">
+
+<thead>
+<tr>
+    <th>Loja</th>
+    <th>Nome</th>
+    <th>Turno</th>
+    <th>Inicial</th>
+    <th>Pendente</th>
+    <th>Separado</th>
+    <th>%</th>
+    <th>Deadline</th>
+</tr>
+</thead>
+
+        <tbody></tbody>
+
+    </table>
+
+</div>
+
+<script>
+
+function calcularTempoDeadline(loja){
+
+    if(!loja.deadline){
+        return "Sem prazo";
+    }
+
+    const agora = new Date();
+
+    const [hora, minuto] =
+    loja.deadline.split(":").map(Number);
+
+    let prazo = new Date(agora);
+
+    prazo.setHours(hora, minuto, 0, 0);
+
+    const turno =
+    loja.turno
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g,"")
+        .toUpperCase();
+
+    // SOMENTE se for turno noite
+    if(turno === "NOITE"){
+
+        // estamos depois das 22h
+        if(agora.getHours() >= 22){
+
+            // prazos da madrugada
+            if(hora <= 6){
+                prazo.setDate(
+                    prazo.getDate() + 1
+                );
+            }
+
+        }
+
+    }
+
+    const diferenca =
+    prazo - agora;
+
+    if(diferenca <= 0){
+        return "🚨 Prazo atingido";
+    }
+
+    const horas =
+    Math.floor(diferenca / 3600000);
+
+    const minutos =
+    Math.floor(
+        (diferenca % 3600000) / 60000
+    );
+
+    return `${horas}h ${minutos}min`;
+}
+
+function atualizarDeadlinesTempoReal(){
+
+    document
+    .querySelectorAll(".deadlineLoja")
+    .forEach(celula => {
+
+        const codigo =
+        celula.dataset.loja;
+
+        const loja =
+        dashboard.analiseLojas.find(
+            l => l.loja === codigo
+        );
+
+        if(!loja){
+            return;
+        }
+
+        celula.innerHTML =
+        calcularTempoDeadline(loja);
+
+    });
+
+}
+
+function calcularStatusDeadline(loja){
+
+    const tempo = calcularTempoDeadline(loja);
+
+    if(tempo.includes("Prazo atingido")){
+        return "VENCIDO";
+    }
+
+    const partes = tempo.match(/(\d+)h\s+(\d+)min/);
+
+    if(!partes){
+        return "NORMAL";
+    }
+
+    const minutosTotais =
+        Number(partes[1]) * 60 +
+        Number(partes[2]);
+
+    if(minutosTotais <= 60){
+        return "CRITICO";
+    }
+
+    if(minutosTotais <= 180){
+        return "ATENCAO";
+    }
+
+    return "NORMAL";
+}
+
+
+function carregarSetores(){
+
+    let htmlSetores = "";
+
+    dashboard.volumeSetor.forEach(setor=>{
+
+let inicialSetor = setor.inicial;
+
+if(turnoSelecionado === "MANHA"){
+    inicialSetor = setor.inicialManha;
+}
+else if(turnoSelecionado === "TARDE"){
+    inicialSetor = setor.inicialTarde;
+}
+else if(turnoSelecionado === "NOITE"){
+    inicialSetor = setor.inicialNoite;
+}
+
+        let volumeAtual = setor.atual;
+
+if(setor.nome === "BEBIDAS"){
+    console.log(
+        "SETOR:",
+        setor.nome,
+        "TURNO:",
+        turnoSelecionado,
+        "VOLUME:",
+        volumeAtual
+    );
+}
+
+        if(turnoSelecionado !== "TODOS"){
+
+            volumeAtual = 0;
+
+            dashboard.setorDetalhes.forEach(item=>{
+
+                let turnoItem = item.turno
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g,"")
+                    .toUpperCase();
+
+                if(
+                    item.setor === setor.nome &&
+                    turnoItem === turnoSelecionado
+                ){
+                    volumeAtual += Number(item.volume);
+                }
+
+            });
+
+        }
+
+console.log(
+    setor.nome,
+    volumeAtual,
+    setor.inicial
+);
+	
+
+let separadoSetor =
+    Number(inicialSetor) -
+    Number(volumeAtual);
+
+let largura =
+    inicialSetor > 0
+    ? Number(
+        (
+            (separadoSetor / inicialSetor) * 100
+        ).toFixed(1)
+      )
+    : 0;
+
+        let cor = "#2563eb";
+
+        switch(setor.nome){
+
+            case "BEBIDAS":
+                cor = "#2563eb";
+                break;
+
+            case "LIMPEZA / BAZAR":
+                cor = "#22c55e";
+                break;
+
+            case "PERFUMARIA":
+                cor = "#a855f7";
+                break;
+
+            case "CEREAIS 01":
+                cor = "#f97316";
+                break;
+
+            case "INSUMOS":
+                cor = "#ef4444";
+                break;
+
+            case "CEREAIS 02":
+                cor = "#eab308";
+                break;
+
+            case "P.A.R":
+                cor = "#6b7280";
+                break;
+
+            case "UNITÁRIO":
+                cor = "#06b6d4";
+                break;
+
+            case "UNITÁRIO - VINHOS":
+                cor = "#881337";
+                break;
+
+	    case "ÁREA 200":
+    		cor = "#2563eb";
+    		break;
+
+	    case "VALIDADE":
+   	        cor = "#dc2626";
+   	        break;
+
+        }
+
+        htmlSetores += `
+        <div class="setor"
+             onclick="abrirSetor('${setor.nome}')"
+             style="cursor:pointer;">
+
+<div class="setor-header">
+    <span>${setor.nome}</span>
+    <span>
+        ${Number(separadoSetor).toLocaleString('pt-BR')}
+        /
+        ${Number(inicialSetor).toLocaleString('pt-BR')}
+    </span>
+</div>
+
+
+            <div class="barra">
+                <div
+                    class="preenchimento"
+                    style="
+                        width:${largura}%;
+                        background:${cor};
+                    ">
+                   ${largura}%
+                </div>
+            </div>
+
+        </div>
+        `;
+
+    });
+
+    document.getElementById("setores").innerHTML =
+    htmlSetores;
+
+}
+
+function carregarLojasCriticas(){
+
+    let htmlCriticas = "";
+
+    dashboard.lojasCriticas.forEach(loja=>{
+
+console.log(loja);
+
+if(
+    Number(loja.pendente) <= 0
+){
+    return;
+}
+
+if(
+    Number(loja.otsPendentes) <= 0
+){
+    return;
+}
+
+        let turnoLoja = loja.turno.toUpperCase();
+
+        if(turnoLoja.includes("MANH")){
+            turnoLoja = "MANHA";
+        }
+        else if(turnoLoja.includes("TARDE")){
+            turnoLoja = "TARDE";
+        }
+        else if(turnoLoja.includes("NOITE")){
+            turnoLoja = "NOITE";
+        }
+
+        if(
+            turnoSelecionado !== "TODOS" &&
+            turnoLoja !== turnoSelecionado
+        ){
+            return;
+        }
+
+htmlCriticas += `
+    <div class="lojaCritica"
+         onclick="abrirDetalhe(${dashboard.lojasCriticas.indexOf(loja)})">
+
+        <strong>
+            ${loja.loja} - ${loja.nome}
+        </strong>
+
+        <span class="percCritica">
+            ${loja.percentual}%
+        </span>
+
+    </div>
+`;
+
+    });
+
+if(htmlCriticas === ""){
+
+    htmlCriticas = `
+<div style="
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:250px;
+    color:#16a34a;
+    font-size:22px;
+    font-weight:700;
+">
+    ✅ Nenhuma loja crítica neste turno.
+</div>
+    `;
+
+}
+
+document.getElementById("lojasCriticas").innerHTML =
+htmlCriticas;
+
+}
+
+let turnoSelecionado = "TODOS";
+
+function atualizarCards(){
+
+    
+if(turnoSelecionado === "TODOS"){
+
+    document.getElementById("quantidadeInicial").innerHTML =
+    dashboard.quantidadeInicial.toLocaleString("pt-BR");
+
+    document.getElementById("volumePicking").innerHTML =
+    dashboard.volumePicking.toLocaleString("pt-BR");
+
+    document.getElementById("volumePendente").innerHTML =
+    (
+        dashboard.quantidadeInicial -
+        dashboard.volumePicking
+    ).toLocaleString("pt-BR");
+
+    document.getElementById("volumeAtrasado").innerHTML =
+    dashboard.volumeAtrasado.toLocaleString("pt-BR");
+
+    document.getElementById("otsPendentes").innerHTML =
+    dashboard.otsPendentes.toLocaleString("pt-BR");
+
+    document.getElementById("extracaoCaixas").innerHTML =
+    dashboard.volumeExtracao.caixas;
+
+    document.getElementById("extracaoPaletes").innerHTML =
+    dashboard.volumeExtracao.paletes;
+
+    document.getElementById("volumeArmazenagem").innerHTML =
+    dashboard.otsArmazenagem.toLocaleString("pt-BR");
+
+    let percentual =
+    dashboard.quantidadeInicial > 0
+    ? (dashboard.volumePicking / dashboard.quantidadeInicial) * 100
+    : 0;
+
+    document.getElementById("percentual").innerHTML =
+    percentual.toFixed(2) + "%";
+
+atualizarStatusOperacao();
+
+    return;
+}
+
+    let dados;
+
+    if(turnoSelecionado === "MANHA"){
+        dados = dashboard.turnos["MANHA"];
+    }
+
+    else if(turnoSelecionado === "TARDE"){
+        dados = dashboard.turnos["TARDE"];
+    }
+    else if(turnoSelecionado === "NOITE"){
+        dados = dashboard.turnos["NOITE"];
+    }
+
+document.getElementById("extracaoCaixas").innerHTML =
+dados.extracaoCaixas;
+
+document.getElementById("extracaoPaletes").innerHTML =
+dados.extracaoPaletes;
+
+console.log(dados);
+
+document.getElementById("quantidadeInicial").innerHTML =
+dados.quantidadeInicial.toLocaleString("pt-BR");
+
+document.getElementById("volumePicking").innerHTML =
+dados.volumePicking.toLocaleString("pt-BR");
+
+document.getElementById("volumePendente").innerHTML =
+(
+    dados.quantidadeInicial -
+    dados.volumePicking
+).toLocaleString("pt-BR");
+
+document.getElementById("otsPendentes").innerHTML =
+dados.otsPendentes.toLocaleString("pt-BR");
+
+document.getElementById("volumeAtrasado").innerHTML =
+dados.volumeAtrasado.toLocaleString("pt-BR");
+
+    let percentual =
+    dados.quantidadeInicial > 0
+    ? (dados.volumePicking / dados.quantidadeInicial) * 100
+    : 0;
+
+    document.getElementById("percentual").innerHTML =
+    percentual.toFixed(2) + "%";
+}
+
+function atualizarStatusOperacao(){
+
+    let info = obterStatusOperacao();
+
+    let obj = document.getElementById("statusOperacao");
+
+    let texto =
+    document.getElementById("textoStatus");
+
+    if(info.status !== "FINALIZADA"){
+    texto.innerHTML = info.texto;
+}
+
+    obj.style.background = info.cor;
+
+    texto.classList.remove(
+        "status-nao-iniciada",
+        "status-andamento",
+        "status-finalizada"
+    );
+
+    if(info.status === "NAO_INICIADA"){
+        texto.classList.add("status-nao-iniciada");
+    }
+
+    if(info.status === "ANDAMENTO"){
+        texto.classList.add("status-andamento");
+    }
+
+if(info.status === "FINALIZADA"){
+
+    texto.innerHTML = `
+        <span class="ladoEsquerdo">
+            ✅ OPERAÇÃO
+        </span>
+
+        <span class="ladoDireito">
+            FINALIZADA ✅
+        </span>
+    `;
+
+    texto.classList.add("status-finalizada");
+
+}
+
+}
+
+function obterStatusOperacao(){
+
+    let inicial = 0;
+    let separado = 0;
+    let otsPendentes = 0;
+
+    if(turnoSelecionado === "TODOS"){
+
+        inicial = dashboard.quantidadeInicial;
+        separado = dashboard.volumePicking;
+        otsPendentes = dashboard.otsPendentes;
+
+    }else{
+
+        let dados = dashboard.turnos[turnoSelecionado];
+
+        inicial = dados.quantidadeInicial;
+        separado = dados.volumePicking;
+        otsPendentes = dados.otsPendentes;
+
+    }
+
+if(
+    inicial <= 0 &&
+    separado <= 0 &&
+    otsPendentes <= 0
+){
+
+    return {
+        status:"FINALIZADA",
+        texto:"✅ OPERAÇÃO FINALIZADA",
+        cor:"#16a34a"
+    };
+
+}
+
+    if(separado <= 0){
+
+        return {
+            status:"NAO_INICIADA",
+            texto:"🔴 SEPARAÇÃO NÃO INICIADA 🔴",
+            cor:"#dc2626"
+        };
+
+    }
+
+let extracaoCaixas = 0;
+let extracaoPaletes = 0;
+
+if(turnoSelecionado === "TODOS"){
+
+    extracaoCaixas = dashboard.volumeExtracao.caixas;
+    extracaoPaletes = dashboard.volumeExtracao.paletes;
+
+}else{
+
+    extracaoCaixas =
+    dashboard.turnos[turnoSelecionado].extracaoCaixas;
+
+    extracaoPaletes =
+    dashboard.turnos[turnoSelecionado].extracaoPaletes;
+
+}
+
+if(
+    otsPendentes <= 0 &&
+    extracaoCaixas <= 0 &&
+    extracaoPaletes <= 0
+){
+
+    return {
+        status:"FINALIZADA",
+        texto:"✅ OPERAÇÃO FINALIZADA",
+        cor:"#16a34a"
+    };
+
+}
+
+    return {
+        status:"ANDAMENTO",
+        texto:`
+<span class="ledStatus"></span>
+SEPARAÇÃO EM ANDAMENTO
+<span class="ledStatus"></span>
+`,
+        cor:"#16a34a"
+    };
+
+}
+
+
+function filtrarTurno(turno, botao){
+
+    console.log("Botão clicado:", turno);
+
+    turnoSelecionado = turno;
+
+    document
+        .querySelectorAll(".btnTurno")
+        .forEach(btn => btn.classList.remove("ativo"));
+
+    botao.classList.add("ativo");
+
+    let totalBebidas = 0;
+
+    dashboard.setorDetalhes.forEach(item=>{
+
+        let turnoItem = item.turno
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g,"")
+            .toUpperCase();
+
+});
+
+    console.log("Turno Atual =", turnoSelecionado);
+    console.log("BEBIDAS =", totalBebidas);
+
+atualizarCards();
+atualizarStatusOperacao();
+carregarTabela();
+carregarLojasCriticas();
+carregarSetores();
+
+}
+
+function carregarTabela(){
+
+    let html = "";
+
+
+dashboard.analiseLojas.forEach(loja=>{
+
+console.log(
+    loja.loja,
+    loja.turno,
+    loja.deadline,
+    calcularTempoDeadline(loja)
+);
+
+let turnoLoja = loja.turno
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toUpperCase();
+
+if(
+    turnoSelecionado !== "TODOS" &&
+    turnoLoja !== turnoSelecionado
+){
+    return;
+}
+
+    if(
+        loja.inicial <= 0 ||
+        loja.percentual <= 0
+    ){
+        return;
+    }
+
+let corPercentual = "#fecaca";
+
+if(loja.percentual >= 66){
+    corPercentual = "#bbf7d0";
+}
+else if(loja.percentual >= 33){
+    corPercentual = "#fef08a";
+}
+
+
+html += `
+<tr>
+
+    <td class="textoLoja">
+        ${loja.loja}
+    </td>
+
+    <td class="textoLoja">
+        ${loja.nome}
+    </td>
+
+    <td class="textoLoja">
+        ${loja.turno}
+    </td>
+
+    <td class="inicial">
+        ${loja.inicial.toLocaleString("pt-BR")}
+    </td>
+
+    <td class="pendente">
+        ${loja.pendente.toLocaleString("pt-BR")}
+    </td>
+
+    <td class="separado">
+        ${loja.separado.toLocaleString("pt-BR")}
+    </td>
+
+    <td
+        class="percentual"
+        style="background:${corPercentual};"
+    >
+        ${loja.percentual}%
+    </td>
+
+<td class="deadlineLoja"
+    data-loja="${loja.loja}">
+    ${calcularTempoDeadline(loja)}
+</td>
+
+</tr>
+`;
+
+
+});
+
+    document.querySelector("#tbLojas tbody").innerHTML =
+    html;
+}
+
+atualizarCards();
+atualizarStatusOperacao();
+carregarTabela();
+carregarLojasCriticas();
+carregarSetores();
+
+document.getElementById("dataOperacao").innerHTML =
+"📅 Data Operação: " +
+new Date().toLocaleDateString("pt-BR");
+
+function obterTurnoAtual(){
+
+    const agora = new Date();
+
+    const hora =
+    agora.getHours() * 60 +
+    agora.getMinutes();
+
+    // NOITE / MANHÃ
+    if(
+        hora >= (6 * 60) &&
+        hora <= (6 * 60 + 48)
+    ){
+        return "TURNO: NOITE / MANHÃ";
+    }
+
+    // MANHÃ + TARDE
+    if(
+        hora >= (13 * 60) &&
+        hora <= (15 * 60 + 48)
+    ){
+        return "TURNO: MANHÃ / TARDE";
+    }
+
+    // MANHÃ
+    if(
+        hora > (6 * 60 + 48) &&
+        hora < (13 * 60)
+    ){
+        return "TURNO: MANHÃ";
+    }
+
+    // TARDE
+    if(
+        hora > (15 * 60 + 48) &&
+        hora <= (21 * 60 + 20)
+    ){
+        return "TURNO: TARDE";
+    }
+
+    // NOITE
+    return "TURNO: NOITE";
+}
+
+function atualizarHora(){
+
+    const agora = new Date();
+
+    document.getElementById("dataOperacao").innerHTML =
+    "Data Operação: " +
+    agora.toLocaleDateString("pt-BR");
+
+    document.getElementById("horaAtual").innerHTML =
+    "Hora Atual: " +
+    agora.toLocaleTimeString("pt-BR");
+
+    document.getElementById("turnoAtual").innerHTML =
+    obterTurnoAtual();
+
+    document.getElementById("ultimaAtualizacao").innerHTML =
+    "Última Atualização: " +
+    dashboard.ultimaAtualizacao;
+
+}
+
+function fecharDetalhe(){
+    document.getElementById("modalDetalhe").style.display = "none";
+}
+
+function abrirDetalhe(index){
+
+    const loja = dashboard.lojasCriticas[index];
+
+let filtroAtual = "TODOS";
+
+const comboExistente =
+document.getElementById("filtroSetorModal");
+
+if(comboExistente){
+    filtroAtual = comboExistente.value;
+}
+
+let setores = ["TODOS"];
+
+if(loja.detalhes){
+
+    loja.detalhes.forEach(item=>{
+
+        if(!setores.includes(item.setor)){
+            setores.push(item.setor);
+        }
+
+    });
+
+}
+
+fecharMenu();
+
+    let html = `
+    <h2>${loja.loja} - ${loja.nome}</h2>
+
+<select id="filtroSetorModal"
+        onchange="abrirDetalhe(${index})"
+        style="
+            margin-bottom:15px;
+            padding:10px 15px;
+            border-radius:8px;
+            border:1px solid #d1d5db;
+            font-size:14px;
+            font-weight:600;
+            background:white;
+            cursor:pointer;
+            box-shadow:0 2px 6px rgba(0,0,0,.08);
+        ">
+
+${setores.map(setor => `
+<option value="${setor}"
+${filtroAtual===setor?"selected":""}>
+${setor === "TODOS"
+    ? "Todos os Setores"
+    : setor}
+</option>
+`).join("")}
+
+</select>
+
+<button
+    onclick="copiarOTsLojaCritica()"
+    style="
+        margin-left:10px;
+        background:#2563eb;
+        color:white;
+        border:none;
+        padding:10px 15px;
+        border-radius:8px;
+        cursor:pointer;
+        font-weight:bold;
+    "
+>
+    📋 Copiar OT's
+</button>
+
+    <table style="width:100%">
+        <tr>
+            <th>OT</th>
+            <th>Setor</th>
+            <th>Volume</th>
+        </tr>
+    `;
+
+
+
+let totalVolume = 0;
+
+let totalVolumeFiltrado = 0;
+
+let totalOTs = 0;
+
+let agrupado = {};
+
+if(loja.detalhes){
+
+    loja.detalhes.forEach(item=>{
+
+        let chave = item.ot + "|" + item.setor;
+
+        if(!agrupado[chave]){
+
+            agrupado[chave] = {
+                ot:item.ot,
+                setor:item.setor,
+                volume:0
+            };
+
+        }
+
+        agrupado[chave].volume += Number(item.volume);
+
+        totalVolume += Number(item.volume);
+
+    });
+
+
+let filtroSetor = filtroAtual;
+
+Object.values(agrupado)
+    .sort((a,b)=>b.volume-a.volume)
+    .forEach(item=>{
+
+        if(
+            filtroSetor !== "TODOS" &&
+            item.setor !== filtroSetor
+        ){
+            return;
+        }
+
+        totalOTs++;
+
+        totalVolumeFiltrado += item.volume;
+
+        html += `
+        <tr>
+            <td class="otLojaCritica">${item.ot}</td>
+            <td>${item.setor}</td>
+            <td>${item.volume}</td>
+        </tr>
+        `;
+    });
+
+}
+
+html += `
+<tr style="
+    font-weight:bold;
+    background:#dbeafe;
+    color:#1d4ed8;
+    font-size:24px;
+">
+    <td colspan="2">📋 TOTAL OT'S</td>
+    <td>${totalOTs}</td>
+</tr>
+`;
+
+html += `
+<tr style="
+    font-weight:bold;
+    background:#dcfce7;
+    color:#166534;
+    font-size:24px;
+">
+    <td colspan="2">📦 TOTAL VOLUME</td>
+    <td>${totalVolumeFiltrado}</td>
+</tr>
+`;
+
+
+html += "</table>";
+
+    document.getElementById("conteudoDetalhe").innerHTML = html;
+
+    document.getElementById("modalDetalhe").style.display = "block";
+}
+
+function abrirQuantidadeInicial(){
+
+    let html = `<h2>📦 Quantidade Inicial</h2>`;
+
+    function montarTurno(turno){
+
+        let dados =
+        dashboard.quantidadeInicialDetalhes[turno];
+
+        let total = 0;
+
+        html += `
+        <div style="
+            margin-top:20px;
+            border:1px solid #e5e7eb;
+            border-radius:10px;
+            overflow:hidden;
+        ">
+
+        <div style="
+            background:#2563eb;
+            color:white;
+            padding:10px;
+            font-weight:bold;
+            text-align:center;
+        ">
+            ${turno}
+        </div>
+
+        <table style="
+            width:100%;
+            border-collapse:collapse;
+        ">
+        `;
+
+        Object.keys(dados).forEach(setor=>{
+
+            total += Number(dados[setor]);
+
+            html += `
+            <tr>
+                <td style="
+                    padding:8px;
+                    border-bottom:1px solid #e5e7eb;
+                ">
+                    ${setor}
+                </td>
+
+                <td style="
+                    padding:8px;
+                    text-align:right;
+                    border-bottom:1px solid #e5e7eb;
+                ">
+                    ${dados[setor].toLocaleString("pt-BR")}
+                </td>
+            </tr>
+            `;
+        });
+
+        html += `
+        <tr style="
+            background:#dbeafe;
+            font-weight:bold;
+        ">
+            <td style="padding:10px;">
+                TOTAL ${turno}
+            </td>
+
+            <td style="
+                padding:10px;
+                text-align:right;
+            ">
+                ${total.toLocaleString("pt-BR")}
+            </td>
+        </tr>
+
+        </table>
+        </div>
+        `;
+    }
+
+    if(turnoSelecionado === "TODOS"){
+
+        montarTurno("MANHA");
+        montarTurno("TARDE");
+        montarTurno("NOITE");
+
+    }else{
+
+        montarTurno(turnoSelecionado);
+
+    }
+
+    document.getElementById("conteudoDetalhe").innerHTML =
+    html;
+
+    document.getElementById("modalDetalhe").style.display =
+    "block";
+
+}
+
+function abrirVolumeAtrasado(){
+
+let opcoesSetor =
+`<option value="TODOS">Todos os Setores</option>`;
+
+dashboard.volumeSetor.forEach(setor=>{
+
+    opcoesSetor +=
+    `<option value="${setor.nome}">
+        ${setor.nome}
+    </option>`;
+
+});
+
+    let html = `
+    <h2>📦 Volume Atrasado</h2>
+
+    <div style="
+        display:flex;
+        gap:10px;
+        margin-bottom:15px;
+        flex-wrap:wrap;
+    ">
+
+        <input
+            id="filtroOTAtrasado"
+            type="text"
+            placeholder="Pesquisar OT"
+            onkeyup="filtrarVolumeAtrasado()"
+            style="
+                padding:10px;
+                border:1px solid #d1d5db;
+                border-radius:8px;
+                min-width:200px;
+            ">
+
+<select
+    id="filtroSetorAtrasado"
+    onchange="filtrarVolumeAtrasado()"
+    style="
+        padding:10px;
+        border:1px solid #d1d5db;
+        border-radius:8px;
+    ">
+
+    ${opcoesSetor}
+
+</select>
+
+<input
+    type="date"
+    id="filtroDataAtrasado"
+    onchange="filtrarVolumeAtrasado()"
+    style="
+        padding:10px;
+        border:1px solid #d1d5db;
+        border-radius:8px;
+    ">
+
+        <button
+            onclick="copiarOTsAtrasadas()"
+            style="
+                background:#2563eb;
+                color:white;
+                border:none;
+                padding:10px 15px;
+                border-radius:8px;
+                cursor:pointer;
+                font-weight:bold;
+            ">
+            📋 Copiar OT's
+        </button>
+
+    </div>
+
+    <table style="width:100%">
+        <thead>
+            <tr>
+                <th>OT</th>
+                <th>Setor</th>
+                <th>Data</th>
+            </tr>
+        </thead>
+
+        <tbody id="tbodyAtrasado">
+        </tbody>
+
+    </table>
+
+    <div id="totalAtrasado"
+         style="
+            margin-top:15px;
+            text-align:center;
+            font-size:18px;
+            font-weight:bold;
+         ">
+    </div>
+    `;
+
+    document.getElementById("conteudoDetalhe").innerHTML = html;
+
+    carregarVolumeAtrasado();
+
+    document.getElementById("modalDetalhe").style.display = "block";
+}
+
+function carregarVolumeAtrasado(){
+
+    let html = "";
+    let total = 0;
+
+    let agrupado = {};
+
+    dashboard.volumeAtrasadoDetalhes.forEach(item=>{
+
+        let chave =
+            item.ot + "|" +
+            item.setor + "|" +
+            item.data;
+
+        if(!agrupado[chave]){
+            agrupado[chave] = item;
+        }
+
+    });
+
+   Object.values(agrupado).forEach(item=>{
+
+    if(turnoSelecionado !== "TODOS"){
+
+        let turnoItem = item.turno
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g,"")
+            .toUpperCase();
+
+        if(turnoItem !== turnoSelecionado){
+            return;
+        }
+    }
+
+    html += `
+    <tr>
+        <td class="otAtrasada">${item.ot}</td>
+        <td>${item.setor}</td>
+        <td>${item.data}</td>
+    </tr>
+    `;
+
+    total++;
+
+});
+
+    document.getElementById("tbodyAtrasado").innerHTML =
+    html;
+document.getElementById("totalAtrasado").innerHTML = `
+
+<table style="
+    width:100%;
+    margin-top:15px;
+    border-collapse:collapse;
+">
+
+<tr style="
+    font-weight:bold;
+    background:#dbeafe;
+    color:#1d4ed8;
+    font-size:24px;
+">
+
+    <td>
+        📋 TOTAL OT'S
+    </td>
+
+    <td style="text-align:right;">
+        ${total}
+    </td>
+
+</tr>
+
+</table>
+
+`;
+
+}
+
+function copiarOTsAtrasadas(){
+
+    let texto = "";
+
+    document.querySelectorAll(".otAtrasada")
+    .forEach(item=>{
+
+        texto += item.innerText + "\n";
+
+    });
+
+    navigator.clipboard.writeText(texto);
+
+    alert("OT's copiadas com sucesso!");
+}
+
+function filtrarVolumeAtrasado(){
+
+    let pesquisa =
+    document.getElementById("filtroOTAtrasado")
+    .value
+    .toUpperCase();
+
+let filtroSetor =
+document.getElementById("filtroSetorAtrasado")
+.value;
+
+let filtroData =
+document.getElementById("filtroDataAtrasado")
+.value;
+
+    let html = "";
+    let total = 0;
+
+    let agrupado = {};
+
+    dashboard.volumeAtrasadoDetalhes.forEach(item=>{
+
+        let chave =
+            item.ot + "|" +
+            item.setor + "|" +
+            item.data;
+
+        if(!agrupado[chave]){
+            agrupado[chave] = item;
+        }
+
+    });
+
+    Object.values(agrupado)
+    .forEach(item=>{
+
+if(turnoSelecionado !== "TODOS"){
+
+    let turnoItem = item.turno
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g,"")
+        .toUpperCase();
+
+    if(turnoItem !== turnoSelecionado){
+        return;
+    }
+}
+
+if(
+    filtroSetor !== "TODOS" &&
+    item.setor !== filtroSetor
+){
+    return;
+}
+
+if(filtroData !== ""){
+
+    let partes = item.data.split("/");
+
+    let dataItem =
+        partes[2] + "-" +
+        partes[1] + "-" +
+        partes[0];
+
+    if(dataItem !== filtroData){
+        return;
+    }
+}
+
+        if(
+            pesquisa !== "" &&
+            !item.ot.includes(pesquisa)
+        ){
+            return;
+        }
+
+        html += `
+        <tr>
+            <td class="otAtrasada">${item.ot}</td>
+            <td>${item.setor}</td>
+            <td>${item.data}</td>
+        </tr>
+        `;
+
+        total++;
+
+    });
+
+    document.getElementById("tbodyAtrasado").innerHTML =
+    html;
+
+document.getElementById("totalAtrasado").innerHTML = `
+
+<table style="
+    width:100%;
+    margin-top:15px;
+    border-collapse:collapse;
+">
+
+<tr style="
+    font-weight:bold;
+    background:#dbeafe;
+    color:#1d4ed8;
+    font-size:24px;
+">
+
+    <td>
+        📋 TOTAL OT'S
+    </td>
+
+    <td style="text-align:right;">
+        ${total}
+    </td>
+
+</tr>
+
+</table>
+
+`;
+
+}
+
+function abrirArmazenagem(){
+
+    let html = `
+    <h2>🏢 OT's Armazenagem</h2>
+
+    <div style="
+        display:flex;
+        gap:10px;
+        margin-bottom:15px;
+        flex-wrap:wrap;
+    ">
+
+        <input
+            id="filtroOTArmazenagem"
+            type="text"
+            placeholder="Pesquisar OT"
+            onkeyup="filtrarArmazenagem()"
+            style="
+                padding:10px;
+                border:1px solid #d1d5db;
+                border-radius:8px;
+                min-width:220px;
+            ">
+
+<select
+    id="filtroDestinoArmazenagem"
+    onchange="filtrarArmazenagem()"
+    style="
+        padding:10px;
+        border:1px solid #d1d5db;
+        border-radius:8px;
+    ">
+
+    <option value="TODOS">Todos</option>
+    <option value="BUFFER">BUFFER</option>
+    <option value="PICKING">PICKING</option>
+
+</select>
+
+        <button
+            onclick="copiarOTsArmazenagem()"
+            style="
+                background:#7c3aed;
+                color:white;
+                border:none;
+                padding:10px 15px;
+                border-radius:8px;
+                cursor:pointer;
+                font-weight:bold;
+            ">
+            📋 Copiar OT's
+        </button>
+
+    </div>
+
+    <table style="width:100%">
+        <thead>
+            <tr>
+                <th>OT</th>
+                <th>Destino</th>
+            </tr>
+        </thead>
+
+        <tbody id="tbodyArmazenagem"></tbody>
+
+    </table>
+
+    <div id="totalArmazenagem"
+         style="
+            margin-top:15px;
+            text-align:center;
+            font-size:18px;
+            font-weight:bold;
+         ">
+    </div>
+    `;
+
+    document.getElementById("conteudoDetalhe").innerHTML = html;
+
+    filtrarArmazenagem();
+
+    document.getElementById("modalDetalhe").style.display = "block";
+}
+
+function filtrarArmazenagem(){
+
+    let pesquisa =
+    document.getElementById("filtroOTArmazenagem")
+    .value
+    .toUpperCase();
+
+let filtroDestino =
+document.getElementById("filtroDestinoArmazenagem")
+.value;
+
+let html = "";
+let total = 0;
+
+let totalBuffer = 0;
+let totalPicking = 0;
+
+    let agrupado = {};
+
+    dashboard.armazenagemDetalhes.forEach(item=>{
+
+        if(!agrupado[item.ot]){
+            agrupado[item.ot] = item;
+        }
+
+    });
+
+    Object.values(agrupado).forEach(item=>{
+
+    if(
+        filtroDestino !== "TODOS" &&
+        item.tipo !== filtroDestino
+    ){
+        return;
+    }
+
+        if(
+            pesquisa !== "" &&
+            !item.ot.includes(pesquisa)
+        ){
+            return;
+        }
+
+if(item.tipo === "BUFFER"){
+    totalBuffer++;
+}
+
+if(item.tipo === "PICKING"){
+    totalPicking++;
+}
+
+        html += `
+        <tr>
+            <td class="otArm">${item.ot}</td>
+            <td>${item.tipo}</td>
+        </tr>
+        `;
+
+        total++;
+
+    });
+
+    document.getElementById("tbodyArmazenagem").innerHTML =
+    html;
+
+let resumo = "";
+
+if(totalBuffer > 0){
+    resumo += "📦 BUFFER: " + totalBuffer;
+}
+
+if(totalPicking > 0){
+
+    if(resumo !== ""){
+        resumo += " | ";
+    }
+
+    resumo += "🏢 PICKING: " + totalPicking;
+}
+
+if(resumo !== ""){
+    resumo += " | ";
+}
+
+resumo += "📋 TOTAL OT'S: " + total;
+
+document.getElementById("totalArmazenagem").innerHTML =
+resumo;
+}
+
+function copiarOTsArmazenagem(){
+
+    let texto = "";
+
+    document.querySelectorAll(".otArm")
+    .forEach(item=>{
+
+        texto += item.innerText + "\n";
+
+    });
+
+    navigator.clipboard.writeText(texto);
+
+    alert("OT's copiadas com sucesso!");
+}
+
+function abrirSetor(nomeSetor){
+
+    let html = `
+    <h2>📦 ${nomeSetor}</h2>
+
+<div style="
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:15px;
+">
+        <input
+            id="filtroOTSetor"
+            type="text"
+            placeholder="Pesquisar OT"
+            onkeyup="abrirSetor('${nomeSetor}')"
+            style="
+                padding:10px;
+                border:1px solid #d1d5db;
+                border-radius:8px;
+            ">
+
+        <button
+            onclick="copiarOTsSetor()"
+            style="
+                background:#2563eb;
+                color:white;
+                border:none;
+                padding:10px 15px;
+                border-radius:8px;
+                cursor:pointer;
+            ">
+            📋 Copiar OT's
+        </button>
+
+    </div>
+
+<table style="width:100%">
+    <thead>
+        <tr>
+            <th>OT</th>
+            <th>Loja</th>
+            <th>TP</th>
+            <th>Fila</th>
+            <th>Volume</th>
+        </tr>
+    </thead>
+    <tbody>
+`;
+
+    let pesquisa = "";
+
+    let campoPesquisa =
+    document.getElementById("filtroOTSetor");
+
+    if(campoPesquisa){
+        pesquisa =
+        campoPesquisa.value.toUpperCase();
+    }
+
+    let totalVolume = 0;
+let totalOTs = 0;
+
+let agrupado = {};
+
+dashboard.setorDetalhes
+.filter(item => {
+
+    if(item.setor !== nomeSetor){
+        return false;
+    }
+
+    if(turnoSelecionado === "TODOS"){
+        return true;
+    }
+
+    let turnoItem = item.turno
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g,"")
+        .toUpperCase();
+
+    return turnoItem === turnoSelecionado;
+
+})
+.forEach(item=>{
+
+    if(!agrupado[item.ot]){
+
+        agrupado[item.ot] = {
+            ot:item.ot,
+            loja:item.loja,
+            tp:item.tp,
+            fila:item.fila,
+            volume:0
+        };
+
+    }
+
+    agrupado[item.ot].volume += Number(item.volume);
+
+});
+
+Object.values(agrupado)
+.sort((a,b)=>b.volume-a.volume)
+.forEach(item=>{
+
+    if(
+        pesquisa !== "" &&
+        !item.ot.includes(pesquisa)
+    ){
+        return;
+    }
+
+    totalOTs++;
+    totalVolume += item.volume;
+
+html += `
+<tr>
+    <td class="otSetor">${item.ot}</td>
+    <td>${item.loja}</td>
+    <td>${item.tp}</td>
+    <td>${item.fila}</td>
+    <td>${Number(item.volume).toLocaleString("pt-BR")}</td>
+</tr>
+`;
+
+});
+
+html += `
+
+<tr style="
+    font-weight:bold;
+    background:#dbeafe;
+    color:#1d4ed8;
+    font-size:24px;
+">
+    <td colspan="4">
+        📋 TOTAL OT'S
+    </td>
+
+    <td>
+        ${totalOTs}
+    </td>
+</tr>
+
+<tr style="
+    font-weight:bold;
+    background:#dcfce7;
+    color:#166534;
+    font-size:24px;
+">
+    <td colspan="4">
+        📦 TOTAL VOLUME
+    </td>
+
+    <td>
+        ${totalVolume.toLocaleString("pt-BR")}
+    </td>
+</tr>
+
+</tbody>
+</table>
+`;
+
+    document.getElementById("conteudoDetalhe").innerHTML = html;
+    document.getElementById("modalDetalhe").style.display = "block";
+}
+
+function abrirExtracao(){
+
+    let html = `
+    <h2>📦 Volume Extração</h2>
+
+    <table style="width:100%">
+        <thead>
+            <tr>
+                <th>OT</th>
+                <th>Loja</th>
+                <th>Fila</th>
+                <th>Volume</th>
+            </tr>
+        </thead>
+
+        <tbody>
+    `;
+
+    let totalVolume = 0;
+    let totalOTs = 0;
+
+dashboard.extracaoDetalhes.forEach(item=>{
+
+    if(turnoSelecionado !== "TODOS"){
+
+        let turnoItem = item.turno
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g,"")
+            .toUpperCase();
+
+        if(turnoItem !== turnoSelecionado){
+            return;
+        }
+    }
+
+    totalOTs++;
+    totalVolume += Number(item.volume);
+
+    html += `
+    <tr>
+        <td class="otExtracao">${item.ot}</td>
+        <td>${item.loja}</td>
+        <td>${item.fila}</td>
+        <td>${item.volume}</td>
+    </tr>
+    `;
+});
+
+    html += `
+
+<tr style="
+    font-weight:bold;
+    background:#dbeafe;
+    color:#1d4ed8;
+    font-size:24px;
+">
+    <td colspan="3">
+        📋 TOTAL OT'S
+    </td>
+
+    <td>
+        ${totalOTs}
+    </td>
+</tr>
+
+<tr style="
+    font-weight:bold;
+    background:#dcfce7;
+    color:#166534;
+    font-size:24px;
+">
+    <td colspan="3">
+        📦 TOTAL VOLUME
+    </td>
+
+    <td>
+        ${totalVolume}
+    </td>
+</tr>
+
+</tbody>
+</table>
+`;
+
+    document.getElementById("conteudoDetalhe").innerHTML = html;
+
+    document.getElementById("modalDetalhe").style.display =
+    "block";
+}
+
+function abrirExtracaoAtacado(){
+
+    fecharMenu();
+
+    let html = `
+    <h2>🚚 Volume Extração Atacado</h2>
+
+    <div style="
+        display:flex;
+        gap:10px;
+        flex-wrap:wrap;
+        align-items:center;
+        margin-bottom:20px;
+    ">
+
+        <input
+            type="text"
+            id="filtroOTAtacado"
+            placeholder="🔎 Pesquisar OT"
+            oninput="filtrarExtracaoAtacado()"
+            style="
+                padding:10px;
+                border:1px solid #d1d5db;
+                border-radius:8px;
+                width:160px;
+            "
+        >
+
+        <input
+            type="text"
+            id="filtroLojaAtacado"
+            placeholder="🏪 Pesquisar Loja"
+            oninput="filtrarExtracaoAtacado()"
+            style="
+                padding:10px;
+                border:1px solid #d1d5db;
+                border-radius:8px;
+                width:160px;
+            "
+        >
+
+        <select
+            id="filtroTurnoAtacado"
+            onchange="filtrarExtracaoAtacado()"
+            style="
+                padding:10px;
+                border:1px solid #d1d5db;
+                border-radius:8px;
+            "
+        >
+            <option value="TODOS">Todos os Turnos</option>
+            <option value="MANHA">Manhã</option>
+            <option value="TARDE">Tarde</option>
+            <option value="NOITE">Noite</option>
+        </select>
+
+        <button
+            onclick="copiarOTsAtacado()"
+            style="
+                background:#2563eb;
+                color:white;
+                border:none;
+                padding:11px 18px;
+                border-radius:8px;
+                cursor:pointer;
+                font-weight:bold;
+            "
+        >
+            📋 Copiar OT's
+        </button>
+
+    </div>
+
+    <table style="width:100%">
+
+        <thead>
+            <tr>
+                <th>OT</th>
+                <th>Loja</th>
+                <th>Turno</th>
+                <th>Fila</th>
+                <th>Volume</th>
+            </tr>
+        </thead>
+
+        <tbody id="tbodyExtracaoAtacado"></tbody>
+
+        <tfoot>
+            <tr style="
+                background:#dbeafe;
+                color:#1d4ed8;
+                font-weight:bold;
+                font-size:22px;
+            ">
+                <td colspan="4">📋 TOTAL OT'S</td>
+                <td id="totalOTsAtacado">0</td>
+            </tr>
+
+            <tr style="
+                background:#dcfce7;
+                color:#166534;
+                font-weight:bold;
+                font-size:22px;
+            ">
+                <td colspan="4">📦 TOTAL VOLUME</td>
+                <td id="totalVolumeAtacado">0</td>
+            </tr>
+        </tfoot>
+
+    </table>
+    `;
+
+    document.getElementById("conteudoDetalhe").innerHTML = html;
+
+    document.getElementById("modalDetalhe").style.display = "block";
+
+    filtrarExtracaoAtacado();
+}
+
+
+function filtrarExtracaoAtacado(){
+
+    const pesquisaOT = document
+        .getElementById("filtroOTAtacado")
+        .value.trim()
+        .toUpperCase();
+
+    const pesquisaLoja = document
+        .getElementById("filtroLojaAtacado")
+        .value.trim()
+        .toUpperCase();
+
+    const filtroTurno = document
+        .getElementById("filtroTurnoAtacado")
+        .value;
+
+    let html = "";
+    let totalOTs = 0;
+    let totalVolume = 0;
+
+    dashboard.analiseOTs.forEach(ot => {
+
+        const fila = String(ot.fila || "")
+            .trim()
+            .toUpperCase();
+
+        // Somente Venda Atacado
+        if(fila !== "E_101"){
+            return;
+        }
+
+        const numeroOT = String(ot.ot || "");
+        const loja = String(ot.loja || "");
+
+        const turno = String(ot.turno || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .trim()
+            .toUpperCase();
+
+        if(
+            pesquisaOT !== "" &&
+            !numeroOT.toUpperCase().includes(pesquisaOT)
+        ){
+            return;
+        }
+
+        if(
+            pesquisaLoja !== "" &&
+            !loja.toUpperCase().includes(pesquisaLoja)
+        ){
+            return;
+        }
+
+        if(
+            filtroTurno !== "TODOS" &&
+            turno !== filtroTurno
+        ){
+            return;
+        }
+
+        const volume = Number(ot.caixas) || 0;
+
+        totalOTs++;
+        totalVolume += volume;
+
+        html += `
+        <tr>
+            <td class="otAtacado">${numeroOT}</td>
+            <td>${loja}</td>
+            <td>${ot.turno || "-"}</td>
+            <td>${fila}</td>
+            <td>${volume.toLocaleString("pt-BR")}</td>
+        </tr>
+        `;
+
+    });
+
+    if(totalOTs === 0){
+
+        html = `
+        <tr>
+            <td colspan="5" style="
+                padding:25px;
+                color:#6b7280;
+            ">
+                Nenhuma OT encontrada.
+            </td>
+        </tr>
+        `;
+
+    }
+
+    document.getElementById("tbodyExtracaoAtacado").innerHTML =
+        html;
+
+    document.getElementById("totalOTsAtacado").innerText =
+        totalOTs.toLocaleString("pt-BR");
+
+    document.getElementById("totalVolumeAtacado").innerText =
+        totalVolume.toLocaleString("pt-BR");
+}
+
+
+async function copiarOTsAtacado(){
+
+    const ots = Array.from(
+        document.querySelectorAll(
+            "#tbodyExtracaoAtacado .otAtacado"
+        )
+    ).map(celula => celula.textContent.trim());
+
+    if(ots.length === 0){
+        alert("Nenhuma OT para copiar.");
+        return;
+    }
+
+    const texto = ots.join("\n");
+
+    try{
+
+        await navigator.clipboard.writeText(texto);
+
+    }catch(erro){
+
+        // Alternativa para abertura local do HTML
+        const campo = document.createElement("textarea");
+
+        campo.value = texto;
+        campo.style.position = "fixed";
+        campo.style.opacity = "0";
+
+        document.body.appendChild(campo);
+
+        campo.focus();
+        campo.select();
+
+        const copiou = document.execCommand("copy");
+
+        campo.remove();
+
+        if(!copiou){
+            alert("Não foi possível copiar as OT's.");
+            return;
+        }
+
+    }
+
+    alert(ots.length + " OT's copiadas com sucesso!");
+}
+
+function copiarOTsSetor(){
+
+    let texto = "";
+
+    document.querySelectorAll(".otSetor")
+    .forEach(item=>{
+
+        texto += item.innerText + "\n";
+
+    });
+
+    navigator.clipboard.writeText(texto);
+
+    alert("OT's copiadas com sucesso!");
+}
+
+function copiarOTsAnalise(){
+
+    let texto = "";
+
+    document
+    .querySelectorAll("#tbodyAnaliseOTs tr")
+    .forEach(linha=>{
+
+        if(linha.style.display === "none"){
+            return;
+        }
+
+        let ot =
+        linha.querySelector(".otAnalise");
+
+        if(ot){
+            texto += ot.innerText + "\n";
+        }
+
+    });
+
+    navigator.clipboard.writeText(texto);
+
+    alert("OT's filtradas copiadas com sucesso!");
+
+}
+
+function abrirAnaliseOTs(){
+fecharMenu();
+
+    let ots = [...dashboard.analiseOTs];
+
+    ots.sort((a,b)=>{
+
+function peso(ot){
+
+    let classe = classificacaoOT(ot);
+
+if(classe.includes("MUITO FÁCIL")) return 6;
+if(classe.includes("FÁCIL")) return 5;
+if(classe.includes("MÉDIO")) return 4;
+if(classe.includes("INTERMEDIÁRIO")) return 3;
+if(classe.includes("DIFÍCIL")) return 2;
+if(classe.includes("MUITO DIFÍCIL")) return 1;
+
+    return 0;
+}
+
+    let pa = peso(a);
+    let pb = peso(b);
+
+    if(pb !== pa){
+        return pb - pa;
+    }
+
+    return b.score - a.score;
+});
+
+    let melhorOT = ots[0];
+
+function classificacaoOT(ot){
+
+    if(
+        ot.linhas >= 1 &&
+        ot.linhas <= 10 &&
+        ot.caixas >= 10
+    ){
+        return "🟢 MUITO FÁCIL";
+    }
+
+    if(
+        ot.linhas >= 11 &&
+        ot.linhas <= 20 &&
+        ot.caixas >= 10
+    ){
+        return "🔵 FÁCIL";
+    }
+
+    if(
+        ot.linhas >= 21 &&
+        ot.linhas <= 30 &&
+        ot.caixas >= 10
+    ){
+        return "🟡 MÉDIO";
+    }
+
+    if(
+        ot.linhas >= 31 &&
+        ot.linhas <= 40 &&
+        ot.caixas >= 10
+    ){
+        return "🟠 INTERMEDIÁRIO";
+    }
+
+    if(
+        ot.linhas >= 41 &&
+        ot.linhas <= 50 &&
+        ot.caixas >= 10
+    ){
+        return "🔴 DIFÍCIL";
+    }
+
+    return "⚫ MUITO DIFÍCIL";
+}
+
+    let html = `
+    <h2>📊 ANÁLISE DE OT'S</h2>
+
+    <input
+        id="filtroOTAnalise"
+        type="text"
+        placeholder="Pesquisar OT"
+        onkeyup="filtrarAnaliseOTs()"
+        style="
+            padding:10px;
+            border:1px solid #d1d5db;
+            border-radius:8px;
+	    width:120px;
+        ">
+
+    <input
+        id="filtroLojaAnalise"
+        type="text"
+        placeholder="Pesquisar Loja"
+        onkeyup="filtrarAnaliseOTs()"
+        style="
+            padding:10px;
+            border:1px solid #d1d5db;
+            border-radius:8px;
+	    width:120px;
+        ">
+
+<select
+    id="filtroProdutividade"
+    onchange="filtrarAnaliseOTs()"
+    style="
+        padding:10px;
+        border:1px solid #d1d5db;
+        border-radius:8px;
+	width:130px;
+    ">
+
+<option value="TODOS">Todos</option>
+<option value="MUITO FACIL">🟢 Muito Fácil</option>
+<option value="FACIL">🔵 Fácil</option>
+<option value="MEDIO">🟡 Médio</option>
+<option value="INTERMEDIARIO">🟠 Intermediário</option>
+<option value="DIFICIL">🔴 Difícil</option>
+<option value="MUITO DIFICIL">
+    ⚫ Muito Difícil</option>
+
+</select>
+
+<select
+
+    id="filtroTurnoOT"
+    onchange="filtrarAnaliseOTs()"
+    style="
+        padding:10px;
+        border:1px solid #d1d5db;
+        border-radius:8px;
+    ">
+
+    <option value="TODOS">
+        Todos os Turnos
+    </option>
+
+<option value="MANHA">
+     Manhã
+</option>
+
+    <option value="TARDE">
+         Tarde
+    </option>
+
+    <option value="NOITE">
+         Noite
+    </option>
+
+</select>
+
+<button
+    onclick="copiarOTsAnalise()"
+    style="
+        background:#2563eb;
+        color:white;
+        border:none;
+        padding:10px 15px;
+        border-radius:8px;
+        cursor:pointer;
+        font-weight:bold;
+        margin-left:auto;
+    ">
+    📋 Copiar OT's
+</button>
+
+<label
+    id="labelBaixoScore"
+    style="
+        display:flex;
+        align-items:center;
+        gap:6px;
+        font-weight:bold;
+        cursor:pointer;
+        width:100%;
+        margin-top:10px;
+        clear:both;
+    "
+>
+    <input
+        type="checkbox"
+        id="mostrarBaixoScore"
+        onchange="filtrarAnaliseOTs()"
+    >
+
+    <span id="textoBaixoScore">
+        Ocultar OT's com Score abaixo de 3
+    </span>
+
+</label>
+
+</div>
+
+<table style="width:100%">
+
+        <thead>
+            <tr>
+                <th>Ranking</th>
+                <th>OT</th>
+                <th>Loja</th>
+                <th>Setor</th>
+                <th>Caixas</th>
+                <th>Linhas</th>
+                <th>Score</th>
+		<th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody id="tbodyAnaliseOTs">
+    `;
+
+ots.forEach((ot,index)=>{
+
+console.log(
+    ot.ot,
+    classificacaoOT(ot)
+);
+
+html += `
+<tr
+    data-ot="${ot.ot}"
+    data-loja="${ot.loja}"
+
+    data-prod="${classificacaoOT(ot)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g,'')
+    .toUpperCase()}"
+
+    data-turno="${ot.turno}"
+>
+
+    <td>
+        ${index+1}
+    </td>
+
+            <td class="otAnalise">
+   	        ${ot.ot}
+	    </td>
+
+            <td>
+                ${ot.loja}
+            </td>
+
+            <td>
+                ${ot.setor}
+            </td>
+
+            <td>
+                ${Number(ot.caixas).toLocaleString("pt-BR")}
+            </td>
+
+            <td>
+                ${ot.linhas}
+            </td>
+
+            <td style="
+                font-weight:bold;
+                color:#2563eb;
+            ">
+                ${ot.score}
+            </td>
+
+<td>
+    ${classificacaoOT(ot)}
+</td>
+
+        </tr>
+        `;
+    });
+
+    html += `
+        </tbody>
+    </table>
+    `;
+
+    document.getElementById("conteudoDetalhe").innerHTML = html;
+
+    document.getElementById("modalDetalhe").style.display = "block";
+}
+
+function abrirAnaliseLojas(){
+
+    fecharMenu();
+
+    let html = `
+        <h2>🏪 ANÁLISE DE LOJAS</h2>
+
+        <div style="
+            display:flex;
+            gap:10px;
+            flex-wrap:wrap;
+            margin-bottom:20px;
+        ">
+
+            <input
+                type="text"
+                id="pesquisaAnaliseLoja"
+                placeholder="🔎 Pesquisar loja..."
+                oninput="filtrarAnaliseLojas()"
+                style="
+                    padding:10px;
+                    border:1px solid #d1d5db;
+                    border-radius:8px;
+                    min-width:200px;
+                "
+            >
+
+            <select
+                id="filtroTurnoLoja"
+                onchange="filtrarAnaliseLojas()"
+                style="
+                    padding:10px;
+                    border:1px solid #d1d5db;
+                    border-radius:8px;
+                "
+            >
+                <option value="TODOS">Todos os Turnos</option>
+                <option value="MANHA">Manhã</option>
+                <option value="TARDE">Tarde</option>
+                <option value="NOITE">Noite</option>
+            </select>
+
+            <select
+                id="filtroSituacaoLoja"
+                onchange="filtrarAnaliseLojas()"
+                style="
+                    padding:10px;
+                    border:1px solid #d1d5db;
+                    border-radius:8px;
+                "
+            >
+                <option value="TODOS">Todas as Situações</option>
+                <option value="COM_PEDIDO">Com Pedido</option>
+                <option value="SEM_PEDIDO">Sem Pedido</option>
+                <option value="PENDENTE">Com Pendências</option>
+                <option value="FINALIZADA">Finalizadas</option>
+            </select>
+
+        </div>
+
+        <div id="resumoAnaliseLojas"></div>
+
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Loja</th>
+                        <th>Nome</th>
+                        <th>Turno</th>
+                        <th>Inicial</th>
+                        <th>Pendente</th>
+                        <th>Separado</th>
+                        <th>%</th>
+                        <th>Deadline</th>
+                        <th>Janela</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tbodyAnaliseLojas"></tbody>
+            </table>
+        </div>
+    `;
+
+    document.getElementById("conteudoDetalhe").innerHTML = html;
+
+    document.getElementById("modalDetalhe").style.display = "block";
+
+    filtrarAnaliseLojas();
+}
+
+function filtrarAnaliseLojas(){
+
+    const pesquisa = document
+        .getElementById("pesquisaAnaliseLoja")
+        .value.trim()
+        .toUpperCase();
+
+    const filtroTurno = document
+        .getElementById("filtroTurnoLoja")
+        .value;
+
+    const filtroSituacao = document
+        .getElementById("filtroSituacaoLoja")
+        .value;
+
+    let html = "";
+
+    let totalLojas = 0;
+    let totalInicial = 0;
+    let totalSeparado = 0;
+    let totalPendente = 0;
+
+    dashboard.analiseLojas.forEach(loja => {
+
+        const codigo = String(loja.loja || "");
+        const nome = String(loja.nome || "");
+
+        const turno = String(loja.turno || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toUpperCase();
+
+        const inicial = Number(loja.inicial) || 0;
+        const separado = Number(loja.separado) || 0;
+        const pendente = Number(loja.pendente) || 0;
+
+        if(
+            pesquisa !== "" &&
+            !codigo.toUpperCase().includes(pesquisa) &&
+            !nome.toUpperCase().includes(pesquisa)
+        ){
+            return;
+        }
+
+        if(
+            filtroTurno !== "TODOS" &&
+            turno !== filtroTurno
+        ){
+            return;
+        }
+
+        if(filtroSituacao === "COM_PEDIDO" && inicial <= 0){
+            return;
+        }
+
+        if(filtroSituacao === "SEM_PEDIDO" && inicial > 0){
+            return;
+        }
+
+        if(filtroSituacao === "PENDENTE" && pendente <= 0){
+            return;
+        }
+
+        if(
+            filtroSituacao === "FINALIZADA" &&
+            (inicial <= 0 || pendente > 0)
+        ){
+            return;
+        }
+
+        totalLojas++;
+        totalInicial += inicial;
+        totalSeparado += separado;
+        totalPendente += pendente;
+
+        const percentual = inicial > 0
+            ? (separado / inicial) * 100
+            : 0;
+
+        const cor = percentual >= 66
+            ? "#bbf7d0"
+            : percentual >= 33
+            ? "#fef08a"
+            : "#fecaca";
+
+        html += `
+            <tr>
+                <td>${codigo}</td>
+                <td>${nome}</td>
+                <td>${loja.turno || "-"}</td>
+
+                <td class="inicial">
+                    ${inicial.toLocaleString("pt-BR")}
+                </td>
+
+                <td class="pendente">
+                    ${pendente.toLocaleString("pt-BR")}
+                </td>
+
+                <td class="separado">
+                    ${separado.toLocaleString("pt-BR")}
+                </td>
+
+                <td style="
+                    background:${cor};
+                    font-weight:bold;
+                ">
+                    ${percentual.toFixed(1)}%
+                </td>
+
+                <td>${calcularTempoDeadline(loja)}</td>
+                <td>${loja.janela || "-"}</td>
+            </tr>
+        `;
+    });
+
+    if(totalLojas === 0){
+        html = `
+            <tr>
+                <td colspan="9" style="padding:25px;">
+                    Nenhuma loja encontrada para os filtros selecionados.
+                </td>
+            </tr>
+        `;
+    }
+
+    document.getElementById("tbodyAnaliseLojas").innerHTML = html;
+
+    const percentualGeral = totalInicial > 0
+        ? (totalSeparado / totalInicial) * 100
+        : 0;
+
+    document.getElementById("resumoAnaliseLojas").innerHTML = `
+        <div style="
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+            gap:10px;
+            margin-bottom:20px;
+        ">
+
+            <div class="colaborador-box">
+                <b>Lojas</b>
+                <div class="numero azul">
+                    ${totalLojas}
+                </div>
+            </div>
+
+            <div class="colaborador-box">
+                <b>Inicial</b>
+                <div class="numero azul">
+                    ${totalInicial.toLocaleString("pt-BR")}
+                </div>
+            </div>
+
+            <div class="colaborador-box">
+                <b>Separado</b>
+                <div class="numero verde">
+                    ${totalSeparado.toLocaleString("pt-BR")}
+                </div>
+            </div>
+
+            <div class="colaborador-box">
+                <b>Pendente</b>
+                <div class="numero vermelho">
+                    ${totalPendente.toLocaleString("pt-BR")}
+                </div>
+            </div>
+
+            <div class="colaborador-box">
+                <b>Conclusão</b>
+                <div class="numero azul">
+                    ${percentualGeral.toFixed(1)}%
+                </div>
+            </div>
+
+        </div>
+    `;
+
+}
+
+const setoresEspecialidade = [
+    "BEBIDAS",
+    "INSUMOS",
+    "PERFUMARIA",
+    "LIMPEZA / BAZAR",
+    "CEREAIS 01",
+    "CEREAIS 02",
+    "P.A.R",
+    "UNITÁRIO",
+    "UNITÁRIO - VINHOS",
+    "ÁREA 200"
+];
+
+const filasManha = [];
+const filasTarde = [];
+const filasNoite = [];
+
+for(let i=1;i<=30;i++){
+
+    let numero = String(i).padStart(2,"0");
+
+    filasManha.push({
+        fila:`SEPAR_${numero}_M`
+    });
+
+    filasTarde.push({
+        fila:`SEPAR_${numero}_T`
+    });
+
+    filasNoite.push({
+        fila:`SEPAR_${numero}_N`
+    });
+
+}
+
+function abrirColaboradores(){
+
+    fecharMenu();
+
+    let filtroAtual = "TODOS";
+
+let mostrarInativos = true;
+
+const chkExistente =
+document.getElementById("mostrarInativos");
+
+if(chkExistente){
+    mostrarInativos = chkExistente.checked;
+}
+
+    const comboExistente =
+    document.getElementById("filtroTurnoColaborador");
+
+    if(comboExistente){
+        filtroAtual = comboExistente.value;
+    }
+
+    let html = `
+    <h2>👷 COLABORADORES</h2>
+
+    <input
+    id="pesquisaColaborador"
+    type="text"
+    placeholder="🔎 Pesquisar colaborador..."
+    onkeyup="filtrarColaboradores()"
+    style="
+    padding:10px;
+    border:1px solid #d1d5db;
+    border-radius:8px;
+    width:250px;
+    "
+    >
+
+    <select
+    id="filtroTurnoColaborador"
+    onchange="abrirColaboradores()"
+    style="
+    padding:10px;
+    border:1px solid #d1d5db;
+    border-radius:8px;
+    margin-left:10px;
+    "
+    >
+        <option value="TODOS" ${filtroAtual==="TODOS"?"selected":""}>
+            Todos os Turnos
+        </option>
+        <option value="M" ${filtroAtual==="M"?"selected":""}>
+            Manhã
+        </option>
+        <option value="T" ${filtroAtual==="T"?"selected":""}>
+            Tarde
+        </option>
+        <option value="N" ${filtroAtual==="N"?"selected":""}>
+            Noite
+        </option>
+    </select>
+
+<br><br>
+
+<label style="
+display:flex;
+align-items:center;
+gap:8px;
+font-weight:bold;
+margin-bottom:15px;
+">
+
+<input
+    type="checkbox"
+    id="mostrarInativos"
+    ${mostrarInativos ? "checked" : ""}
+    onchange="abrirColaboradores()"
+>
+
+    Mostrar inativos
+</label>
+
+<table id="tbColaboradores">
+
+        <thead>
+            <tr>
+                <th style="text-align:left;padding-left:15px;">
+                    Fila
+                </th>
+
+                <th style="text-align:left;padding-left:15px;">
+                    Usuário
+                </th>
+
+                <th style="text-align:left;padding-left:15px;">
+                    Nome
+                </th>
+<th style="text-align:left;padding-left:15px;">
+    Status
+</th>
+            </tr>
+        </thead>
+
+        <tbody>
+`;
+
+ let filas = [
+    ...filasManha,
+    ...filasTarde,
+    ...filasNoite
+];
+
+
+filas.forEach(item => {
+
+    let colab =
+    dashboard.analiseFilas.find(
+        f => f.fila === item.fila
+    );
+
+    let nome =
+    colab ? colab.nome : "-";
+
+    let usuario =
+    colab ? colab.usuario : "-";
+
+let status =
+colab
+? `
+<div class="statusAtivo">
+    <span class="bolinhaVerde"></span>
+    ATIVO
+</div>
+`
+: `
+<div class="statusInativo">
+    <span class="bolinhaVermelha"></span>
+    NÃO ATIVO
+</div>
+`;
+
+if(
+    !mostrarInativos &&
+    !colab
+){
+    return;
+}
+
+    if(
+        filtroAtual !== "TODOS" &&
+        !item.fila.endsWith("_" + filtroAtual)
+    ){
+        return;
+    }
+
+html += `
+<tr
+    style="cursor:pointer"
+    onclick="abrirFichaColaborador(
+        '${nome}',
+        '${usuario}',
+        '${item.fila}'
+    )"
+>
+    <td class="colEsquerda">${item.fila}</td>
+    <td class="colEsquerda">${usuario}</td>
+    <td class="colEsquerda">${nome}</td>
+    <td>${status}</td>
+</tr>
+`;
+
+});
+
+    html += `
+        </tbody>
+    </table>
+    `;
+
+    document.getElementById("conteudoDetalhe").innerHTML =
+    html;
+
+    document.getElementById("modalDetalhe").style.display =
+    "block";
+}
+
+function abrirFichaColaborador(
+    nome,
+    usuario,
+    fila
+){
+
+    let turno = "NOITE";
+
+    if(fila.endsWith("_M")){
+        turno = "MANHÃ";
+    }
+
+    if(fila.endsWith("_T")){
+        turno = "TARDE";
+    }
+
+    if(fila.endsWith("_N")){
+        turno = "NOITE";
+    }
+
+    let especialidades =
+    especialidadesColaboradores[usuario] || [];
+
+    let html = `
+    <h2>👷 ${nome}</h2>
+
+    <div class="colaborador-box">
+        <b>Usuário:</b><br>
+        ${usuario}
+    </div>
+
+    <br>
+
+    <div class="colaborador-box">
+        <b>Fila:</b><br>
+        ${fila}
+    </div>
+
+    <br>
+
+    <div class="colaborador-box">
+        <b>Turno:</b><br>
+        ${turno}
+    </div>
+
+    <br>
+
+    <div class="colaborador-box">
+        <b>Status:</b><br>
+        🟢 ATIVO
+    </div>
+
+    <br>
+
+    <div class="colaborador-box">
+        <b>Especialidades:</b><br><br>
+
+        ${
+            especialidades.length
+            ? especialidades.join(" | ")
+            : "NÃO CADASTRADO"
+        }
+    </div>
+    `;
+
+    document.getElementById("conteudoDetalhe").innerHTML =
+    html;
+}
+
+function copiarOTsLojaCritica(){
+
+    let texto = "";
+
+    document.querySelectorAll(".otLojaCritica")
+    .forEach(item=>{
+
+        texto += item.innerText + "\n";
+
+    });
+
+    navigator.clipboard.writeText(texto);
+
+    alert("OT's copiadas com sucesso!");
+}
+
+function filtrarColaboradores(){
+
+    let pesquisa =
+    document.getElementById("pesquisaColaborador")
+    .value
+    .toUpperCase();
+
+    document
+    .querySelectorAll("#tbColaboradores tbody tr")
+    .forEach(linha => {
+
+        let nome =
+        linha.cells[0].innerText.toUpperCase();
+
+        let usuario =
+        linha.cells[1].innerText.toUpperCase();
+
+        linha.style.display =
+        nome.includes(pesquisa) ||
+        usuario.includes(pesquisa)
+        ? ""
+        : "none";
+
+    });
+
+}
+
+function filtrarAnaliseOTs(){
+
+const filtroOT =
+document.getElementById("filtroOTAnalise")
+.value
+.toUpperCase();
+
+const filtroLoja =
+document.getElementById("filtroLojaAnalise")
+.value
+.toUpperCase();
+
+const filtroProd =
+document.getElementById("filtroProdutividade")
+.value
+.normalize("NFD")
+.replace(/[\u0300-\u036f]/g,"")
+.toUpperCase();
+
+const filtroTurno =
+document.getElementById("filtroTurnoOT")
+.value
+.toUpperCase();
+
+const mostrarBaixoScore =
+document.getElementById("mostrarBaixoScore")
+.checked;
+
+document.getElementById("textoBaixoScore").innerHTML =
+"Ocultar OT's com Score abaixo de 3.";
+
+    const linhas =
+    document.querySelectorAll(
+        "#tbodyAnaliseOTs tr"
+    );
+
+    linhas.forEach(linha=>{
+        const ot =
+        linha.dataset.ot.toUpperCase();
+
+        const loja =
+        linha.dataset.loja.toUpperCase();
+
+const prod =
+linha.dataset.prod
+.replace("🟢 ","")
+.replace("🔵 ","")
+.replace("🟡 ","")
+.replace("🟠 ","")
+.replace("🔴 ","")
+.replace("⚫ ","")
+.normalize("NFD")
+.replace(/[\u0300-\u036f]/g,"")
+.toUpperCase();
+
+	const turno =
+linha.dataset.turno
+.normalize("NFD")
+.replace(/[\u0300-\u036f]/g,"")
+.toUpperCase();
+
+const score =
+parseFloat(linha.cells[6].innerText);
+
+        let mostrar = true;
+console.log(
+    "PROD=", prod,
+    "FILTRO=", filtroProd
+);
+
+
+if(
+    filtroOT !== "" &&
+    !ot.includes(filtroOT)
+){
+    mostrar = false;
+}
+
+if(
+    filtroProd !== "TODOS"
+){
+    console.log(
+        "PROD:", prod,
+        "FILTRO:", filtroProd,
+        "RESULTADO:", prod === filtroProd
+    );
+
+    if(prod !== filtroProd){
+        mostrar = false;
+    }
+}
+
+        if(
+            filtroLoja !== "" &&
+            !loja.includes(filtroLoja)
+        ){
+            mostrar = false;
+        }
+
+if(
+    filtroTurno !== "TODOS" &&
+    turno !== filtroTurno
+){
+    mostrar = false;
+}
+
+if(
+    mostrarBaixoScore &&
+    score < 3
+){
+    mostrar = false;
+}
+
+        linha.style.display =
+        mostrar ? "" : "none";
+
+    });
+
+}
+
+function toggleMenu(){
+    const menu = document.getElementById("menuDropdown");
+
+    if(menu.style.display === "block"){
+        menu.style.display = "none";
+    }else{
+        menu.style.display = "block";
+    }
+}
+
+document.addEventListener("click", function(event){
+
+    const menu = document.getElementById("menuDropdown");
+    const btn = document.querySelector(".btnHamburguer");
+
+    if(!menu.contains(event.target) &&
+       !btn.contains(event.target)){
+
+       menu.style.display = "none";
+    }
+
+});
+
+function fecharMenu(){
+    document.getElementById("menuDropdown")
+    .style.display = "none";
+}
+
+function abrirAnaliseSobras(){
+
+    let pendenteManha =
+        dashboard.turnos.MANHA.quantidadeInicial -
+        dashboard.turnos.MANHA.volumePicking;
+
+    let pendenteTarde =
+        dashboard.turnos.TARDE.quantidadeInicial -
+        dashboard.turnos.TARDE.volumePicking;
+
+    let pendenteNoite =
+        dashboard.turnos.NOITE.quantidadeInicial -
+        dashboard.turnos.NOITE.volumePicking;
+
+fecharMenu();
+    let html = `
+    <h2 style="
+    text-align:center;
+    margin-bottom:25px;
+">
+    PREVISÃO DE SOBRAS - CARGA SECA (B50)
+</h2>
+<table style="
+    width:450px;
+    margin:auto;
+    border-collapse:collapse;
+    text-align:center;
+    font-weight:bold;
+    font-size:16px;
+">
+
+<tr style="
+    background:#1f2937;
+    color:white;
+    height:42px;
+">
+
+            <th>TURNO</th>
+            <th>QTD. CAIXAS</th>
+        </tr>
+
+<tr style="height:40px;">
+    <td>MANHÃ</td>
+    <td>
+
+                <input
+                    type="number"
+                    id="sobraManha"
+                    value="${pendenteManha}"
+                    oninput="calcularTotalSobras()"
+style="
+    width:70px;
+    display:block;
+    margin:auto;
+    height:26px;
+    line-height:26px;
+    text-align:center;
+    font-weight:bold;
+    border:none;
+    background:transparent;
+    font-size:16px;
+    outline:none;
+"
+
+                    "
+                >
+            </td>
+        </tr>
+
+<tr style="height:40px;">
+    <td>NOITE</td>
+    <td>
+                <input
+                    type="number"
+                    id="sobraNoite"
+                    value="${pendenteNoite}"
+                    oninput="calcularTotalSobras()"
+style="
+    width:70px;
+    display:block;
+    margin:auto;
+    height:26px;
+    line-height:26px;
+    text-align:center;
+    font-weight:bold;
+    border:none;
+    background:transparent;
+    font-size:16px;
+    outline:none;
+"
+
+
+                >
+            </td>
+        </tr>
+
+<tr style="height:40px;">
+    <td>TARDE</td>
+    <td>
+                <input
+                    type="number"
+                    id="sobraTarde"
+                    value="${pendenteTarde}"
+                    oninput="calcularTotalSobras()"
+style="
+    width:70px;
+    display:block;
+    margin:auto;
+    height:26px;
+    line-height:26px;
+    text-align:center;
+    font-weight:bold;
+    border:none;
+    background:transparent;
+    font-size:16px;
+    outline:none;
+"
+
+                    "
+                >
+            </td>
+        </tr>
+
+<tr style="
+    background:#1f2937;
+    color:white;
+    font-size:18px;
+    height:48px;
+">
+            <td>TOTAL DE CAIXAS</td>
+
+<td id="totalSobras"
+    style="
+        text-align:center;
+        font-weight:bold;
+    ">
+    0
+</td>
+
+        </tr>
+
+    </table>
+    `;
+
+    document.getElementById("conteudoDetalhe").innerHTML = html;
+
+    document.getElementById("modalDetalhe").style.display = "block";
+
+    calcularTotalSobras();
+}
+
+
+// ==========================================
+// ANÁLISE POR SETOR
+// ==========================================
+
+let modoAnaliseSetor = "DINAMICA";
+
+function abrirAnaliseSetor() {
+
+    fecharMenu();
+
+    const html = `
+        <div id="painelAnaliseSetor">
+
+<style>
+    #painelAnaliseSetor button {
+        border: 1px solid #dbeafe;
+        border-radius: 10px;
+        padding: 11px 18px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.2s;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    #painelAnaliseSetor button:hover {
+        transform: translateY(-2px);
+    }
+
+    #painelAnaliseSetor select {
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 13px;
+        font-weight: 600;
+        background: #f8fafc;
+        color: #1e293b;
+        cursor: pointer;
+        min-width: 150px;
+    }
+
+    #painelAnaliseSetor select:focus {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+    }
+</style>
+
+            <h2>📊 ANÁLISE POR SETOR</h2>
+
+            <div style="
+                display:flex;
+                gap:10px;
+                flex-wrap:wrap;
+                margin-bottom:15px;
+            ">
+
+                <button
+                    id="btnSetorDinamica"
+                    onclick="mudarModoAnaliseSetor('DINAMICA')"
+                    style="padding:10px 15px;cursor:pointer;">
+                    📊 Visão Dinâmica
+                </button>
+
+                <button
+                    id="btnSetorDetalhada"
+                    onclick="mudarModoAnaliseSetor('DETALHADA')"
+                    style="padding:10px 15px;cursor:pointer;">
+                    📋 Visão Detalhada
+                </button>
+
+            </div>
+
+            <div style="
+                display:flex;
+                gap:12px;
+                flex-wrap:wrap;
+                margin-bottom:20px;
+            ">
+
+                <select id="filtroTurnoSetor"
+                        onchange="atualizarAnaliseSetor()">
+
+                    <option value="TODOS">Todos os turnos</option>
+                    <option value="MANHA">Manhã</option>
+                    <option value="TARDE">Tarde</option>
+                    <option value="NOITE">Noite</option>
+
+                </select>
+
+                <select id="filtroDataSetor"
+                        onchange="atualizarAnaliseSetor()">
+
+                    <option value="TODAS">Todas as datas</option>
+
+                </select>
+
+            </div>
+
+            <div id="resumoAnaliseSetor"
+                 style="margin-bottom:15px;font-weight:bold;">
+            </div>
+
+            <div id="conteudoAnaliseSetor"
+                 style="overflow-x:auto;">
+            </div>
+
+            <p style="
+                margin-top:15px;
+                font-size:12px;
+                color:#64748b;
+            ">
+                Fonte: LT22. Quantidades pendentes por
+                data de criação da OT, turno e setor.
+            </p>
+
+        </div>
+    `;
+
+    document.getElementById("conteudoDetalhe").innerHTML = html;
+
+    document.getElementById("modalDetalhe").style.display = "block";
+
+    // Carregar datas disponíveis
+    const dados = Array.isArray(dashboard.analiseSetores)
+        ? dashboard.analiseSetores
+        : [];
+
+    const datas = [...new Set(
+        dados.map(item => item.data).filter(Boolean)
+    )].sort((a, b) => {
+
+        const converter = data => {
+            const [dia, mes, ano] = data.split("/");
+            return new Date(Number(ano), Number(mes) - 1, Number(dia));
+        };
+
+        return converter(a) - converter(b);
+    });
+
+    const comboData = document.getElementById("filtroDataSetor");
+
+    datas.forEach(data => {
+
+        const option = document.createElement("option");
+
+        option.value = data;
+        option.textContent = data;
+
+        comboData.appendChild(option);
+
+    });
+
+    atualizarAnaliseSetor();
+}
+
+
+// ==========================================
+// ALTERNAR VISUALIZAÇÃO
+// ==========================================
+
+function mudarModoAnaliseSetor(modo) {
+
+    modoAnaliseSetor = modo;
+
+    atualizarAnaliseSetor();
+}
+
+
+// ==========================================
+// ATUALIZAR ANÁLISE POR SETOR
+// ==========================================
+
+function atualizarAnaliseSetor() {
+
+    const turno = document.getElementById("filtroTurnoSetor").value;
+    const data = document.getElementById("filtroDataSetor").value;
+
+    const dados = Array.isArray(dashboard.analiseSetores)
+        ? dashboard.analiseSetores
+        : [];
+
+    const normalizarTurno = texto =>
+        String(texto || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toUpperCase()
+            .trim();
+
+    const registros = dados.filter(item => {
+
+        const turnoValido =
+            turno === "TODOS" ||
+            normalizarTurno(item.turno) === turno;
+
+        const dataValida =
+            data === "TODAS" ||
+            item.data === data;
+
+        return turnoValido && dataValida;
+
+    });
+
+    const formatar = valor =>
+        Number(valor || 0).toLocaleString("pt-BR");
+
+    const total = registros.reduce(
+        (soma, item) => soma + Number(item.pendente || 0),
+        0
+    );
+
+    document.getElementById("resumoAnaliseSetor").innerHTML = `
+        📦 Total pendente: ${formatar(total)}
+        &nbsp;&nbsp; | &nbsp;&nbsp;
+        📋 Registros: ${registros.length}
+    `;
+
+    const btnDinamica = document.getElementById("btnSetorDinamica");
+    const btnDetalhada = document.getElementById("btnSetorDetalhada");
+
+    btnDinamica.style.background =
+        modoAnaliseSetor === "DINAMICA" ? "#2563eb" : "#e2e8f0";
+
+    btnDinamica.style.color =
+        modoAnaliseSetor === "DINAMICA" ? "#fff" : "#1e293b";
+
+    btnDetalhada.style.background =
+        modoAnaliseSetor === "DETALHADA" ? "#2563eb" : "#e2e8f0";
+
+    btnDetalhada.style.color =
+        modoAnaliseSetor === "DETALHADA" ? "#fff" : "#1e293b";
+
+    if (modoAnaliseSetor === "DINAMICA") {
+
+        renderizarSetorDinamica(registros);
+
+    } else {
+
+        renderizarSetorDetalhada(registros);
+
+    }
+}
+
+
+// ==========================================
+// VISÃO DINÂMICA: DATAS X SETORES
+// ==========================================
+
+function renderizarSetorDinamica(registros) {
+
+    const formatar = valor =>
+        Number(valor || 0).toLocaleString("pt-BR");
+
+const setores = [
+    "P.A.R",
+    "BEBIDAS",
+    "UNITÁRIO - VINHOS",
+    "LIMPEZA / BAZAR",
+    "PERFUMARIA",
+    "CEREAIS 01",
+    "CEREAIS 02"
+];
+
+    const datas = [...new Set(
+        registros.map(item => item.data).filter(Boolean)
+    )].sort((a, b) => {
+
+        const converter = texto => {
+            const [dia, mes, ano] = texto.split("/");
+            return new Date(Number(ano), Number(mes) - 1, Number(dia));
+        };
+
+        return converter(a) - converter(b);
+    });
+
+    const mapa = {};
+
+    registros.forEach(item => {
+
+        const chave = item.data + "|" + item.setor;
+
+        mapa[chave] =
+            (mapa[chave] || 0) + Number(item.pendente || 0);
+
+    });
+
+    let html = `
+        <table style="
+            width:100%;
+            border-collapse:collapse;
+            min-width:900px;
+            font-size:13px;
+        ">
+
+            <thead>
+                <tr style="background:#1e293b;color:white;">
+
+                    <th style="padding:10px;">Data</th>
+
+                    ${setores.map(setor => `
+                        <th style="padding:10px;">${setor}</th>
+                    `).join("")}
+
+                    <th style="padding:10px;">Total Geral</th>
+
+                </tr>
+            </thead>
+
+            <tbody>
+    `;
+
+    datas.forEach(data => {
+
+        let totalData = 0;
+
+        html += `<tr>`;
+
+        html += `
+            <td style="padding:9px;border-bottom:1px solid #ddd;">
+                <strong>${data}</strong>
+            </td>
+        `;
+
+        setores.forEach(setor => {
+
+            const valor = mapa[data + "|" + setor] || 0;
+
+            totalData += valor;
+
+            html += `
+                <td style="
+                    padding:9px;
+                    text-align:center;
+                    border-bottom:1px solid #ddd;
+                ">
+                    ${valor ? formatar(valor) : "-"}
+                </td>
+            `;
+
+        });
+
+        html += `
+            <td style="
+                padding:9px;
+                text-align:center;
+                font-weight:bold;
+                border-bottom:1px solid #ddd;
+            ">
+                ${formatar(totalData)}
+            </td>
+        `;
+
+        html += `</tr>`;
+
+    });
+
+    let totalGeral = 0;
+
+    html += `
+        </tbody>
+
+        <tfoot>
+            <tr style="background:#1e293b;color:white;">
+
+                <td style="padding:10px;font-weight:bold;">
+                    Total Geral
+                </td>
+    `;
+
+    setores.forEach(setor => {
+
+        let totalSetor = 0;
+
+        datas.forEach(data => {
+
+            totalSetor += mapa[data + "|" + setor] || 0;
+
+        });
+
+        totalGeral += totalSetor;
+
+        html += `
+            <td style="padding:10px;text-align:center;font-weight:bold;">
+                ${formatar(totalSetor)}
+            </td>
+        `;
+
+    });
+
+    html += `
+                <td style="padding:10px;text-align:center;font-weight:bold;">
+                    ${formatar(totalGeral)}
+                </td>
+
+            </tr>
+        </tfoot>
+
+        </table>
+    `;
+
+    if (!registros.length) {
+        html = "<p>Nenhum registro encontrado para os filtros selecionados.</p>";
+    }
+
+    document.getElementById("conteudoAnaliseSetor").innerHTML = html;
+}
+
+
+// ==========================================
+// VISÃO DETALHADA - ANÁLISE POR SETOR
+// ==========================================
+
+function renderizarSetorDetalhada(registros) {
+
+    const formatar = valor =>
+        Number(valor || 0).toLocaleString("pt-BR");
+
+    const normalizar = texto =>
+        String(texto || "")
+            .trim()
+            .toUpperCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
+
+    const turnoSelecionado =
+        document.getElementById("filtroTurnoSetor").value;
+
+    const dataSelecionada =
+        document.getElementById("filtroDataSetor").value;
+
+    const cadastroFilas = new Map();
+
+    (dashboard.analiseFilas || []).forEach(item => {
+
+        cadastroFilas.set(normalizar(item.fila), item);
+
+    });
+
+    const grupos = new Map();
+
+    (dashboard.analiseOTs || []).forEach(ot => {
+
+        const data = String(ot.data || "").trim();
+        const turno = normalizar(ot.turno);
+        const setor = normalizar(ot.setor);
+        const fila = normalizar(ot.fila);
+        const numeroOT = String(ot.ot || "").trim();
+
+        if (!data || !setor || !fila || !numeroOT) {
+            return;
+        }
+
+        if (
+            turnoSelecionado !== "TODOS" &&
+            turno !== turnoSelecionado
+        ) {
+            return;
+        }
+
+        if (
+            dataSelecionada !== "TODAS" &&
+            data !== dataSelecionada
+        ) {
+            return;
+        }
+
+        const chave = [data, turno, setor, fila].join("|");
+
+        if (!grupos.has(chave)) {
+
+            const cadastro = cadastroFilas.get(fila);
+
+            grupos.set(chave, {
+                data: data,
+                turno: turno,
+                setor: setor,
+                fila: fila,
+                usuario: cadastro
+                    ? cadastro.usuario || "—"
+                    : "—",
+                nome: cadastro && cadastro.nome
+   	 	? cadastro.nome
+    		: "SEM CADASTRO - " + fila,
+                caixas: 0,
+                ots: new Set()
+            });
+
+        }
+
+        const grupo = grupos.get(chave);
+
+        grupo.caixas += Number(ot.caixas || 0);
+        grupo.ots.add(numeroOT);
+
+    });
+
+    const linhas = [...grupos.values()].sort((a, b) => {
+
+        const converterData = texto =>
+            String(texto).split("/").reverse().join("");
+
+        return (
+            converterData(a.data).localeCompare(converterData(b.data)) ||
+            a.turno.localeCompare(b.turno) ||
+            a.setor.localeCompare(b.setor) ||
+            a.nome.localeCompare(b.nome)
+        );
+
+    });
+
+    let totalCaixas = 0;
+    const totalOTs = new Set();
+
+    let html = `
+        <table style="
+            width:100%;
+            border-collapse:collapse;
+            min-width:1100px;
+            font-size:13px;
+        ">
+
+            <thead>
+                <tr style="background:#1e293b;color:white;">
+                    <th style="padding:10px;">Data</th>
+                    <th style="padding:10px;">Turno</th>
+                    <th style="padding:10px;">Setor</th>
+                    <th style="padding:10px;">Usuário</th>
+                    <th style="padding:10px;">Nome</th>
+                    <th style="padding:10px;">Caixas</th>
+                    <th style="padding:10px;">OT's</th>
+                </tr>
+            </thead>
+
+            <tbody>
+    `;
+
+    linhas.forEach(item => {
+
+        totalCaixas += item.caixas;
+
+        item.ots.forEach(ot => totalOTs.add(ot));
+
+        const dataISO = item.data.split("/").reverse().join("-");
+        const hojeISO = new Date().toLocaleDateString("en-CA");
+
+        const atrasada = dataISO < hojeISO;
+
+        html += `
+            <tr style="
+                background:${atrasada ? "#fff1f2" : "#ffffff"};
+            ">
+
+                <td style="padding:9px;border-bottom:1px solid #ddd;">
+                    ${item.data}
+                    ${atrasada ? "🔴" : ""}
+                </td>
+
+                <td style="padding:9px;border-bottom:1px solid #ddd;">
+                    ${item.turno}
+                </td>
+
+                <td style="padding:9px;border-bottom:1px solid #ddd;">
+                    ${item.setor}
+                </td>
+
+                <td style="padding:9px;border-bottom:1px solid #ddd;">
+                    ${item.usuario}
+                </td>
+
+                <td style="padding:9px;border-bottom:1px solid #ddd;">
+                    ${item.nome}
+                </td>
+
+                <td style="padding:9px;text-align:center;border-bottom:1px solid #ddd;">
+                    ${formatar(item.caixas)}
+                </td>
+
+                <td style="padding:9px;text-align:center;border-bottom:1px solid #ddd;">
+                    ${item.ots.size}
+                </td>
+
+            </tr>
+        `;
+
+    });
+
+    html += `
+            </tbody>
+
+            <tfoot>
+                <tr style="
+                    background:#1e293b;
+                    color:white;
+                    font-weight:bold;
+                ">
+                    <td colspan="5" style="padding:12px;">
+                        TOTAL GERAL
+                    </td>
+
+                    <td style="padding:12px;text-align:center;">
+                        ${formatar(totalCaixas)}
+                    </td>
+
+                    <td style="padding:12px;text-align:center;">
+                        ${formatar(totalOTs.size)}
+                    </td>
+                </tr>
+            </tfoot>
+
+        </table>
+    `;
+
+    if (!linhas.length) {
+        html = `
+            <p style="padding:20px;text-align:center;">
+                Nenhuma OT encontrada para os filtros selecionados.
+            </p>
+        `;
+    }
+
+    document.getElementById("conteudoAnaliseSetor").innerHTML = html;
+}
+
+function calcularTotalSobras(){
+
+    let manha =
+        Number(
+            document.getElementById("sobraManha").value
+        ) || 0;
+
+    let noite =
+        Number(
+            document.getElementById("sobraNoite").value
+        ) || 0;
+
+    let tarde =
+        Number(
+            document.getElementById("sobraTarde").value
+        ) || 0;
+
+    let total =
+        manha +
+        noite +
+        tarde;
+
+    document.getElementById("totalSobras").innerHTML =
+        total.toLocaleString("pt-BR");
+}
+
+function calcularSobras(){
+
+    let pendenteManha =
+        Number(document.getElementById("pendenteManha").innerText);
+
+    let pendenteTarde =
+        Number(document.getElementById("pendenteTarde").innerText);
+
+    let pendenteNoite =
+        Number(document.getElementById("pendenteNoite").innerText);
+
+    let sobraManha =
+        Math.max(
+            0,
+            pendenteManha -
+            (
+                Number(document.getElementById("prodManha").value) *
+                Number(document.getElementById("horaManha").value)
+            )
+        );
+
+    let sobraTarde =
+        Math.max(
+            0,
+            pendenteTarde -
+            (
+                Number(document.getElementById("prodTarde").value) *
+                Number(document.getElementById("horaTarde").value)
+            )
+        );
+
+    let sobraNoite =
+        Math.max(
+            0,
+            pendenteNoite -
+            (
+                Number(document.getElementById("prodNoite").value) *
+                Number(document.getElementById("horaNoite").value)
+            )
+        );
+
+    document.getElementById("sobraManha").innerHTML =
+        sobraManha.toLocaleString("pt-BR");
+
+    document.getElementById("sobraTarde").innerHTML =
+        sobraTarde.toLocaleString("pt-BR");
+
+    document.getElementById("sobraNoite").innerHTML =
+        sobraNoite.toLocaleString("pt-BR");
+
+    let total =
+        sobraManha +
+        sobraTarde +
+        sobraNoite;
+
+    document.getElementById("resultadoSobras").innerHTML =
+        total > 0
+        ? "Sobra prevista: " + total.toLocaleString("pt-BR") + " caixas"
+        : "Sem sobra prevista";
+}
+
+atualizarHora();
+
+setInterval(atualizarHora,1000);
+
+setInterval(
+    atualizarDeadlinesTempoReal,
+    1000
+);
+
+const etapas = [
+    "✓ Carregando LT22...",
+    "✓ Atualizando Filas...",
+    "✓ Gerando JSON...",
+    "✓ Carregando Indicadores...",
+    "✓ Finalizando..."
+];
+
+let etapaAtual = 0;
+
+let mensagensPaulinho = [];
+
+let ultimoDiagnosticoPaulinho = [];
+let ultimoDeadlinePaulinho = [];
+let ultimaBaixaConclusaoPaulinho = [];
+let ultimaPrioridadePaulinho = [];
+
+
+setInterval(() => {
+
+    const texto =
+        document.getElementById("textoLoading");
+
+    if(!texto){
+        return;
+    }
+
+    texto.innerHTML =
+        etapas[etapaAtual];
+
+    etapaAtual++;
+
+    if(etapaAtual >= etapas.length){
+        etapaAtual = etapas.length - 1;
+    }
+
+}, 500);
+
+function gerarAlertasDeadline(){
+
+    let alertas = [];
+
+    dashboard.analiseLojas.forEach(loja=>{
+
+        let status =
+        calcularStatusDeadline(loja);
+
+        if(status === "CRITICO"){
+
+            alertas.push(
+                `🔴 ${loja.loja} - ${loja.nome}
+                <br>
+                Deadline: ${loja.deadline}`
+            );
+
+        }
+
+    });
+
+    return alertas;
+}
+
+function mostrarNotificacaoPaulinho(){
+
+    let alertas = gerarAlertasDeadline();
+
+    if(alertas.length <= 0){
+        return;
+    }
+
+    document.getElementById("notificacaoPaulinho")
+    .innerHTML = `
+
+    <div style="
+        width:350px;
+        background:white;
+        border-radius:12px;
+        box-shadow:0 10px 25px rgba(0,0,0,.30);
+        overflow:hidden;
+    ">
+
+        <div style="
+            background:#dc2626;
+            color:white;
+            padding:12px;
+            font-weight:bold;
+        ">
+            🚨 ALERTA OPERACIONAL
+        </div>
+
+        <div style="padding:15px;">
+
+<h3 style="
+    margin:0;
+    color:#dc2626;
+">
+    ${alertas.length} Lojas Críticas
+</h3>
+
+            <br><br>
+
+<button onclick="abrirAlertasPaulinho()">
+    Ver Alertas
+</button>
+
+            <button onclick="fecharNotificacaoPaulinho()">
+                Fechar
+            </button>
+
+        </div>
+
+    </div>
+    `;
+}
+
+function abrirPaulinho(){
+
+    document
+        .getElementById("painelPaulinho")
+        .classList.add("aberto");
+
+    let alertas =
+    gerarDiagnosticoPaulinho();
+
+let html = `
+<div class="msgPaulinho">
+    <strong style="color:#2563eb;font-size:18px;">
+        🤖 Paulinho
+    </strong>
+
+    <br><br>
+
+    🟢 Operação dentro da capacidade planejada.<br>
+
+    🟡 1 loja requer atenção.<br>
+
+    🔴 Prazo mais próximo em 32 min.<br>
+
+    ⚠️ Acompanhamento recomendado para as próximas liberações.
+
+</div>
+`;
+``
+
+html += `
+<div class="msgPaulinho">
+
+📊 Resumo Executivo
+
+<br><br>
+
+🔴 Lojas com deadline crítico:
+<b>${ultimoDeadlinePaulinho.length}</b>
+
+<br><br>
+
+⚠️ Lojas com baixa conclusão:
+<b>${ultimaBaixaConclusaoPaulinho.length}</b>
+
+<br><br>
+
+<b>Comandos disponíveis:</b>
+
+<br><br>
+
+• mostrar deadlines
+
+<br>
+
+• mostrar conclusão
+
+<br>
+
+• mostrar prioridades
+
+<br>
+
+• mostrar tudo
+
+</div>
+`;
+    document.getElementById("chatPaulinho")
+    .innerHTML = html;
+
+}
+
+function gerarDiagnosticoPaulinho(){
+
+console.log(
+    "ANALISE LOJAS:",
+    dashboard.analiseLojas.length
+);
+
+dashboard.analiseLojas.forEach(loja=>{
+
+    console.log(
+        loja.loja,
+        loja.percentual,
+        loja.pendente,
+        loja.deadline
+    );
+
+});
+
+    let alertas = [];
+
+    let deadlines = [];
+
+    let baixaConclusao = [];
+
+    let prioridades = [];
+
+    // Deadlines críticos
+    dashboard.analiseLojas.forEach(loja=>{
+
+        let status =
+        calcularStatusDeadline(loja);
+
+if(status === "VENCIDO"){
+
+    let msg =
+    `🔴 Loja ${loja.loja} (${loja.nome})
+    está com o prazo VENCIDO.
+    Deadline: ${loja.deadline}`;
+
+    alertas.push(msg);
+    deadlines.push(msg);
+
+}
+else if(status === "CRITICO"){
+
+    let msg =
+    `🚨 Loja ${loja.loja} (${loja.nome})
+    possui menos de 1 hora para atingir o prazo.
+    Deadline: ${loja.deadline}`;
+
+    alertas.push(msg);
+    deadlines.push(msg);
+
+}
+
+    });
+
+    // Lojas com baixo percentual
+    dashboard.analiseLojas.forEach(loja=>{
+
+        if(
+            Number(loja.percentual) < 50 &&
+            Number(loja.pendente) > 0
+        ){
+
+let msg =
+`⚠️ Loja ${loja.loja} com apenas ${loja.percentual}% de conclusão.`;
+
+alertas.push(msg);
+baixaConclusao.push(msg);
+
+        }
+
+    });
+
+dashboard.analiseLojas.forEach(loja=>{
+
+    if(
+        Number(loja.pendente) > 0
+    ){
+
+prioridades.push({
+    loja: loja.loja,
+    percentual: Number(loja.percentual),
+    pendente: Number(loja.pendente),
+    deadline: loja.deadline,
+    motivo: ""
+});
+
+    }
+
+});
+
+prioridades.sort((a,b)=>{
+
+    if(
+        b.pendente !== a.pendente
+    ){
+        return b.pendente - a.pendente;
+    }
+
+    return a.percentual - b.percentual;
+
+});
+
+prioridades.forEach((item,index)=>{
+
+    if(index === 0){
+
+        item.motivo =
+        "Maior pendência da operação";
+
+    }
+    else if(item.percentual < 80){
+
+        item.motivo =
+        "Baixa conclusão";
+
+    }
+    else{
+
+        item.motivo =
+        "Necessita acompanhamento";
+
+    }
+
+});
+
+ultimaPrioridadePaulinho =
+[...prioridades];
+
+ultimoDiagnosticoPaulinho = [...alertas];
+
+ultimoDeadlinePaulinho = [...deadlines];
+
+ultimaBaixaConclusaoPaulinho = [...baixaConclusao];
+
+return alertas;
+
+}
+
+function fecharPaulinho(){
+
+    document
+        .getElementById("painelPaulinho")
+        .classList.remove("aberto");
+
+}
+
+function fecharNotificacaoPaulinho(){
+
+    document.getElementById(
+        "notificacaoPaulinho"
+    ).innerHTML = "";
+
+}
+
+function abrirAlertasPaulinho(){
+
+fecharNotificacaoPaulinho();
+
+    let alertas = gerarAlertasDeadline();
+
+let html = `
+<h2>🚨 Alertas Operacionais</h2>
+
+<div style="
+    font-size:20px;
+    font-weight:bold;
+    color:#dc2626;
+    margin-bottom:15px;
+">
+    ${alertas.length} Lojas Críticas
+</div>
+`;
+
+    alertas.forEach(alerta=>{
+
+        html += `
+        <div style="
+            background:#fee2e2;
+            border-left:6px solid #dc2626;
+            padding:15px;
+            margin-bottom:10px;
+            border-radius:10px;
+            font-weight:bold;
+        ">
+            ${alerta}
+        </div>
+        `;
+
+    });
+
+    document.getElementById(
+        "conteudoDetalhe"
+    ).innerHTML = html;
+
+    document.getElementById(
+        "modalDetalhe"
+    ).style.display = "block";
+
+}
+
+function procurarSetor(texto){
+
+    return dashboard.volumeSetor.find(
+        s =>
+        texto.includes(
+            s.nome
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g,"")
+            .toLowerCase()
+        )
+    );
+
+}
+
+
+function procurarLoja(texto){
+
+    return dashboard.analiseLojas.find(loja =>
+
+        texto.includes(
+            loja.loja.toLowerCase()
+        )
+
+    );
+
+}
+
+function interpretarPergunta(texto){
+
+    texto = texto
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"")
+    .toLowerCase();
+
+    if(
+        texto.includes("deadline") ||
+        texto.includes("prazo")
+    ){
+        return "DEADLINE";
+    }
+
+    if(
+        texto.includes("loja") ||
+        texto.includes("lojas")
+    ){
+        return "LOJA";
+    }
+
+    if(
+        texto.includes("fila") ||
+        texto.includes("filas")
+    ){
+        return "FILA";
+    }
+
+    if(
+        texto.includes("setor") ||
+        texto.includes("setores")
+    ){
+        return "SETOR";
+    }
+
+    if(
+        texto.includes("ot") ||
+        texto.includes("ots")
+    ){
+        return "OT";
+    }
+
+    if(
+        texto.includes("operacao") ||
+        texto.includes("status")
+    ){
+        return "OPERACAO";
+    }
+
+    return "DESCONHECIDO";
+}
+
+function gerarAlertasDeadline(){
+
+    let alertas = [];
+
+    dashboard.analiseLojas.forEach(loja=>{
+
+        let status =
+        calcularStatusDeadline(loja);
+
+        if(status === "CRITICO"){
+
+            alertas.push(
+                `🔴 ${loja.loja} - ${loja.nome}
+                <br>
+                Deadline: ${loja.deadline}`
+            );
+
+        }
+
+    });
+
+    return alertas;
+}
+
+function enviarPerguntaPaulinho(){
+
+    const campo =
+    document.getElementById("perguntaPaulinho");
+
+    const pergunta =
+    campo.value.trim();
+
+    if(pergunta === ""){
+        return;
+    }
+
+   const texto =
+pergunta.toLowerCase();
+
+let resposta = "";
+
+if(
+    texto.includes("outras ocorrencias") ||
+    texto.includes("outras ocorrências") ||
+    texto.includes("mostrar alertas") ||
+    texto.includes("todos alertas") ||
+    texto.includes("mostrar tudo")
+){
+    document.getElementById("chatPaulinho")
+    .innerHTML += `
+
+    <div class="msgUsuario">
+        ❓ ${pergunta}
+    </div>
+
+    <div class="msgPaulinho">
+
+        <strong style="color:#2563eb">
+            🚨 Alertas Identificados
+        </strong>
+
+        <br><br>
+
+        ${
+    ultimoDiagnosticoPaulinho.length > 0
+    ? ultimoDiagnosticoPaulinho.join("<br><br>")
+    : "✅ Nenhum alerta operacional no momento."
+}
+
+    </div>
+
+    `;
+
+    campo.value = "";
+
+    return;
+
+}
+
+if(
+    texto.includes("mostrar deadlines") ||
+    texto.includes("deadlines")
+){
+
+    document.getElementById("chatPaulinho")
+    .innerHTML += `
+
+    <div class="msgUsuario">
+        ❓ ${pergunta}
+    </div>
+
+    <div class="msgPaulinho">
+
+        <strong style="color:#dc2626">
+            🔴 Deadlines Críticos
+        </strong>
+
+        <br><br>
+
+        ${
+    ultimoDeadlinePaulinho.length > 0
+    ? ultimoDeadlinePaulinho.join("<br><br>")
+    : "✅ Nenhum deadline crítico identificado."
+}
+
+    </div>
+    `;
+
+    campo.value = "";
+
+    return;
+}
+
+if(
+    texto.includes("mostrar conclusão") ||
+    texto.includes("baixa conclusão") ||
+    texto.includes("conclusao")
+){
+
+    document.getElementById("chatPaulinho")
+    .innerHTML += `
+
+    <div class="msgUsuario">
+        ❓ ${pergunta}
+    </div>
+
+    <div class="msgPaulinho">
+
+        <strong style="color:#ea580c">
+            ⚠️ Lojas com Baixa Conclusão
+        </strong>
+
+        <br><br>
+
+        ${
+    ultimaBaixaConclusaoPaulinho.length > 0
+    ? ultimaBaixaConclusaoPaulinho.join("<br><br>")
+    : "✅ Nenhuma loja com baixa conclusão."
+}
+
+    </div>
+
+    `;
+
+    campo.value = "";
+
+    return;
+
+}
+
+if(
+    texto.includes("mostrar prioridades") ||
+    texto.includes("prioridades")
+){
+
+    let lista = "";
+
+if(ultimaPrioridadePaulinho.length === 0){
+
+    lista =
+    "✅ Nenhuma prioridade operacional identificada no momento.";
+
+}
+else{
+
+    ultimaPrioridadePaulinho
+    .slice(0,10)
+    .forEach((item,index)=>{
+
+lista += `
+
+LOJA: ${item.loja}
+
+<br><br>
+
+🚨 Motivo:
+
+${item.motivo}
+
+<br><br>
+
+📦 Pendente:
+
+${item.pendente}
+
+<br><br>
+
+📈 Conclusão:
+
+${item.percentual}%
+
+<br><br>
+
+⏰ Deadline:
+
+${item.deadline || "Sem prazo"}
+
+<br><br>
+
+<hr>
+
+`;
+    });
+
+}
+
+    document.getElementById("chatPaulinho")
+    .innerHTML += `
+
+    <div class="msgUsuario">
+        ❓ ${pergunta}
+    </div>
+
+    <div class="msgPaulinho">
+
+        <strong style="color:#dc2626">
+            🚨 Prioridades Operacionais
+        </strong>
+
+        <br><br>
+
+        ${lista}
+
+    </div>
+
+    `;
+
+    campo.value = "";
+
+    return;
+
+}
+
+const intencao =
+interpretarPergunta(texto);
+
+console.log("INTENÇÃO:", intencao);
+
+    let setor =
+    procurarSetor(texto);
+
+    let loja =
+    procurarLoja(texto);
+
+let ot =
+procurarOT(texto);
+
+let fila = null;
+
+if (intencao === "FILA") {
+    fila = procurarFila(texto);
+}
+
+console.log("TEXTO:", texto);
+console.log("FILA:", fila);
+
+if(
+    texto.includes("quais lojas gerou pedido") ||
+    texto.includes("lojas com pedido") ||
+    texto.includes("pedido gerado")
+){
+
+    let lista = "";
+
+    dashboard.analiseLojas
+    .filter(loja => Number(loja.inicial) > 0)
+    .forEach(loja=>{
+
+        lista += `
+        • ${loja.loja} - ${loja.nome}
+        (${loja.inicial} caixas)<br>
+        `;
+
+    });
+
+    resposta =
+    `
+    <b>📦 Lojas com Pedido Gerado</b>
+
+    <br><br>
+
+    ${lista}
+    `;
+}
+
+else if(
+    texto.includes("quais lojas nao gerou pedido") ||
+    texto.includes("quais lojas não gerou pedido") ||
+    texto.includes("lojas sem pedido")
+){
+
+    let lista = "";
+
+    dashboard.analiseLojas
+    .filter(loja => Number(loja.inicial) === 0)
+    .forEach(loja=>{
+
+        lista += `
+        • ${loja.loja} - ${loja.nome}
+        (${loja.turno})<br>
+        `;
+
+    });
+
+    resposta =
+    `
+    <b>⚠️ Lojas sem Pedido Gerado</b>
+
+    <br><br>
+
+    ${lista}
+    `;
+}
+
+else if(
+    texto.includes("relatorio das lojas") ||
+    texto.includes("relatório das lojas")
+){
+
+let comPedido =
+dashboard.analiseLojas.filter(
+    l => Number(l.inicial) > 0
+).length;
+
+let semPedido =
+dashboard.analiseLojas.filter(
+    l => Number(l.inicial) === 0
+).length;
+
+resposta =
+`
+📊 Relatório das Lojas
+
+<br><br>
+
+🏪 Total de lojas:
+${dashboard.analiseLojas.length}
+
+<br><br>
+
+✅ Com pedido:
+${comPedido}
+
+<br><br>
+
+⚠️ Sem pedido:
+${semPedido}
+
+`;
+}
+
+else if(
+    intencao === "LOJA" &&
+    !loja
+){
+
+    resposta =
+    `🏪 Existem ${dashboard.analiseLojas.length}
+    lojas carregadas atualmente.`;
+
+}
+
+else if(
+    intencao === "FILA" &&
+    !fila
+){
+
+    resposta =
+    `👥 Existem ${dashboard.analiseFilas.length}
+    filas cadastradas atualmente.`;
+
+}
+
+else if(
+    intencao === "SETOR" &&
+    !setor
+){
+
+    resposta = "📦 Setores disponíveis:<br><br>";
+
+    dashboard.volumeSetor.forEach(s=>{
+
+        resposta +=
+        "• " + s.nome + "<br>";
+
+    });
+
+}
+
+else if(
+    intencao === "OT" &&
+    !ot
+){
+
+    resposta =
+    `
+    📋 Resumo das OT's
+
+    <br><br>
+
+    📌 Pendentes:
+    ${dashboard.otsPendentes}
+
+    <br>
+
+    🏢 Armazenagem:
+    ${dashboard.otsArmazenagem}
+    `;
+
+}
+
+else if(
+    intencao === "OPERACAO"
+){
+
+    let percentual =
+    dashboard.quantidadeInicial > 0
+    ? ((dashboard.volumePicking /
+        dashboard.quantidadeInicial) * 100)
+    : 0;
+
+    resposta =
+    `
+    🟢 Status da Operação
+
+    <br><br>
+
+    📦 Quantidade Inicial:
+    ${dashboard.quantidadeInicial.toLocaleString("pt-BR")}
+
+    <br>
+
+    ✅ Volume Separado:
+    ${dashboard.volumePicking.toLocaleString("pt-BR")}
+
+    <br>
+
+    📋 OT's Pendentes:
+    ${dashboard.otsPendentes}
+
+    <br>
+
+    📈 Conclusão:
+    ${percentual.toFixed(2)}%
+    `;
+
+}
+
+if(ot){
+
+    resposta =
+    `<b>📋 OT ${ot.ot}</b><br><br>`;
+
+    Object.keys(ot).forEach(campo=>{
+
+        resposta +=
+        `${campo}: ${ot[campo]}<br>`;
+
+    });
+
+}
+
+else if(loja){
+
+    if(Number(loja.inicial) === 0){
+
+        resposta =
+        `
+        <b>🏪 ${loja.loja} - ${loja.nome}</b><br><br>
+
+        🌙 Turno:
+        ${loja.turno}<br><br>
+
+        ⏰ Deadline:
+        ${loja.deadline}<br><br>
+
+        🚚 Janela:
+        ${loja.janela}<br><br>
+
+        ⚠️ Nenhum pedido gerado para esta loja.<br><br>
+
+        📦 Inicial: 0<br>
+        ✅ Separado: 0<br>
+        📋 Pendente: 0<br>
+        📈 Conclusão: 0%
+        `;
+
+    }
+    else{
+
+        resposta =
+        `
+        <b>🏪 ${loja.loja} - ${loja.nome}</b><br><br>
+
+        🌙 Turno:
+        ${loja.turno}<br><br>
+
+        ⏰ Deadline:
+        ${loja.deadline}<br><br>
+
+        🚚 Janela:
+        ${loja.janela}<br><br>
+
+        ✅ Pedido gerado para esta loja.<br><br>
+
+        📦 Inicial:
+        ${Number(loja.inicial).toLocaleString("pt-BR")}<br>
+
+        ✅ Separado:
+        ${Number(loja.separado).toLocaleString("pt-BR")}<br>
+
+        📋 Pendente:
+        ${Number(loja.pendente).toLocaleString("pt-BR")}<br>
+
+        📈 Conclusão:
+        ${loja.percentual}%
+        `;
+
+    }
+
+}
+
+else if(fila){
+
+    let caixas = 0;
+    let ots = 0;
+
+    dashboard.analiseOTs.forEach(ot=>{
+
+        if(
+            ot.fila &&
+            ot.fila.toUpperCase().trim() ===
+            fila.fila.toUpperCase().trim()
+        ){
+            caixas += Number(ot.caixas);
+            ots++;
+        }
+
+    });
+
+    resposta =
+    `
+    <b>👷 ${fila.nome}</b><br><br>
+
+    👤 Usuário: ${fila.usuario}<br>
+    📍 Fila: ${fila.fila}<br>
+    📦 Caixas: ${caixas.toLocaleString("pt-BR")}<br>
+    📋 OT's: ${ots}<br>
+    `;
+}
+
+    else if(setor){
+
+        resposta =
+        `<b>📦 ${setor.nome}</b><br><br>`;
+
+        Object.keys(setor).forEach(campo=>{
+
+            resposta +=
+            `${campo}: ${setor[campo]}<br>`;
+
+        });
+
+    }
+
+if (!resposta || resposta.trim() === "") {
+    resposta = "🤖 Não consegui entender sua pergunta. Tente perguntar sobre uma loja, OT, setor ou situação da operação.";
+}
+
+document.getElementById("chatPaulinho").innerHTML += `
+    <div class="msgUsuario">
+        ❓ ${pergunta}
+    </div>
+
+    <div class="msgPaulinho">
+        <strong style="
+            color:#2563eb;
+            display:block;
+            margin-bottom:8px;
+        ">
+            🤖 Paulinho
+        </strong>
+
+        ${resposta}
+    </div>
+`;
+
+    document.getElementById("chatPaulinho")
+    .scrollTop =
+    document.getElementById("chatPaulinho")
+    .scrollHeight;
+
+    campo.value = "";
+
+}
+
+
+function procurarOT(texto){
+
+    return dashboard.analiseOTs.find(ot =>
+
+        texto.includes(
+            String(ot.ot).toLowerCase()
+        )
+
+    );
+
+}
+
+function procurarFila(texto){
+
+    texto = texto
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g,"")
+        .toLowerCase();
+
+    return dashboard.analiseFilas.find(fila => {
+
+        let nome = String(fila.nome || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g,"")
+            .toLowerCase();
+
+        let usuario = String(fila.usuario || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g,"")
+            .toLowerCase();
+
+        let nomeFila = String(fila.fila || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g,"")
+            .toLowerCase();
+
+        let palavras = nome.split(" ");
+
+        return (
+
+            palavras.some(p =>
+                p.length > 2 &&
+                texto.includes(p)
+            )
+
+            ||
+
+            texto.includes(usuario)
+
+            ||
+
+            texto.includes(nomeFila)
+
+        );
+
+    });
+
+}
+
+function abrirDemandaOperacional(){
+
+    fecharMenu();
+
+let parametrosSalvos =
+JSON.parse(
+    localStorage.getItem("parametrosDemanda")
+);
+
+if(!parametrosSalvos){
+
+    parametrosSalvos = {
+
+        capacidadeCD:32000,
+
+        metaIndividual:550,
+
+        metaLoja:50,
+
+        sepManha:23,
+        sepTarde:25,
+        sepNoite:25,
+
+        volManha:8500,
+        volTarde:10100,
+        volNoite:12400
+
+    };
+
+}
+
+let html = `
+
+<h2>⚙️ DEMANDA OPERACIONAL</h2>
+
+<div style="
+display:flex;
+margin-bottom:20px;
+border-bottom:2px solid #e5e7eb;
+">
+
+<button
+id="abaConfiguracao"
+onclick="mostrarAbaDemanda('config')"
+style="
+padding:12px 25px;
+border:none;
+background:white;
+font-weight:bold;
+cursor:pointer;
+border-bottom:3px solid #2563eb;
+color:#2563eb;
+"
+>
+⚙️ CONFIGURAÇÃO
+</button>
+
+<button
+id="abaAnalise"
+onclick="mostrarAbaDemanda('analise')"
+style="
+padding:12px 25px;
+border:none;
+background:white;
+font-weight:bold;
+cursor:pointer;
+color:#6b7280;
+"
+>
+📈 ANÁLISE
+</button>
+
+</div>
+
+<div id="conteudoConfiguracao">
+
+<div class="secao">
+
+    <h3>Modo Operacional</h3>
+
+    <label>
+        <input type="radio" name="modo" checked>
+        Operação Normal
+    </label>
+
+    <br><br>
+
+    <label>
+        <input type="radio" name="modo">
+        Alta Demanda
+    </label>
+
+</div>
+
+<br>
+
+<div class="secao">
+
+    <h3>Capacidade Operacional CD</h3>
+
+<input
+    id="capacidadeCD"
+    type="number"
+    value="${parametrosSalvos.capacidadeCD}"
+    oninput="atualizarResumoDemanda()"
+    style="padding:10px;width:180px"
+>
+
+</div>
+
+<br>
+
+<div class="secao">
+
+    <h3>Meta Individual</h3>
+
+<input
+    id="metaIndividual"
+    type="number"
+    value="${parametrosSalvos.metaIndividual}"
+    oninput="atualizarResumoDemanda()"
+    style="padding:10px;width:180px"
+>
+
+    <span style="margin-left:10px;">
+        caixas por colaborador
+    </span>
+
+</div>
+
+<br>
+
+<div class="secao">
+
+    <h3>Meta por Loja</h3>
+
+    <input
+        id="metaLoja"
+        type="number"
+        value="${parametrosSalvos.metaLoja}"
+        style="padding:10px;width:180px"
+    >
+
+    <span style="margin-left:10px;">
+        %
+    </span>
+
+</div>
+
+<br>
+
+<div class="secao">
+
+    <h3>Separadores por Turno</h3>
+
+    <br>
+
+    Manhã
+
+<input
+    id="sepManha"
+    type="number"
+    value="${parametrosSalvos.sepManha}"
+    oninput="atualizarResumoDemanda()"
+    style="padding:10px;width:120px;margin-left:10px;"
+>
+
+    <br><br>
+
+    Tarde
+
+<input
+    id="sepTarde"
+    type="number"
+    value="${parametrosSalvos.sepTarde}"
+    oninput="atualizarResumoDemanda()"
+    style="padding:10px;width:120px;margin-left:18px;"
+>
+
+    <br><br>
+
+    Noite
+
+<input
+    id="sepNoite"
+    type="number"
+    value="${parametrosSalvos.sepNoite}"
+    oninput="atualizarResumoDemanda()"
+    style="padding:10px;width:120px;margin-left:18px;"
+>
+
+</div>
+
+<br>
+
+<div class="secao">
+
+    <h3>Volume Planejado por Turno</h3>
+
+    <br>
+
+    Manhã
+
+<input
+    id="volManha"
+    type="number"
+    value="${dashboard.turnos.MANHA.quantidadeInicial}"
+    oninput="atualizarResumoDemanda()"
+    style="padding:10px;width:150px;margin-left:10px;"
+>
+
+    <br><br>
+
+    Tarde
+
+<input
+    id="volTarde"
+    type="number"
+    value="${dashboard.turnos.TARDE.quantidadeInicial}"
+    oninput="atualizarResumoDemanda()"
+    style="padding:10px;width:150px;margin-left:18px;"
+>
+
+    <br><br>
+
+Noite
+
+<input
+    id="volNoite"
+    type="number"
+    value="${dashboard.turnos.NOITE.quantidadeInicial}"
+    oninput="atualizarResumoDemanda()"
+    style="padding:10px;width:150px;margin-left:18px;"
+>
+
+</div>
+
+<br>
+
+<div class="secao">
+
+</div>
+
+<br>
+
+
+<div style="text-align:center;">
+
+<button
+    onclick="salvarParametrosDemanda()"
+    style="
+        background:#16a34a;
+        color:white;
+        border:none;
+        padding:15px 25px;
+        border-radius:8px;
+        cursor:pointer;
+        font-size:16px;
+        font-weight:bold;
+    "
+>
+    💾 SALVAR PARÂMETROS
+</button>
+</div>
+
+</div>
+
+<div
+    id="conteudoAnalise"
+    style="display:none;"
+>
+
+    <div class="secao">
+
+        <h3>📈 ANÁLISE DE DEMANDA</h3>
+
+        <div id="painelAnaliseDemanda"></div>
+
+    </div>
+
+</div>
+
+`;
+
+    document.getElementById("conteudoDetalhe").innerHTML =
+    html;
+
+    document.getElementById("modalDetalhe").style.display =
+    "block";
+
+atualizarResumoDemanda();
+
+}
+
+function atualizarResumoDemanda(){
+
+    let sepManha =
+    Number(document.getElementById("sepManha").value) || 0;
+
+    let sepTarde =
+    Number(document.getElementById("sepTarde").value) || 0;
+
+    let sepNoite =
+    Number(document.getElementById("sepNoite").value) || 0;
+
+    let volManha =
+    Number(document.getElementById("volManha").value) || 0;
+
+    let volTarde =
+    Number(document.getElementById("volTarde").value) || 0;
+
+    let volNoite =
+    Number(document.getElementById("volNoite").value) || 0;
+
+    let totalSeparadores =
+    sepManha + sepTarde + sepNoite;
+
+    let volumeTotal =
+    volManha + volTarde + volNoite;
+
+    let mediaNecessaria =
+    totalSeparadores > 0
+    ? Math.round(volumeTotal / totalSeparadores)
+    : 0;
+
+let capacidade =
+Number(document.getElementById("capacidadeCD").value) || 0;
+
+let metaIndividual =
+Number(document.getElementById("metaIndividual").value) || 0;
+
+let excesso =
+volumeTotal - capacidade;
+
+let diferencaMeta =
+mediaNecessaria - metaIndividual;
+
+let situacao =
+volumeTotal > capacidade
+? "🔴 ALTA DEMANDA"
+: "🟢 OPERAÇÃO NORMAL";
+
+let corSituacao =
+volumeTotal > capacidade
+? "#dc2626"
+: "#16a34a";
+
+let mediaManha =
+sepManha > 0
+? Math.round(volManha / sepManha)
+: 0;
+
+let mediaTarde =
+sepTarde > 0
+? Math.round(volTarde / sepTarde)
+: 0;
+
+let mediaNoite =
+sepNoite > 0
+? Math.round(volNoite / sepNoite)
+: 0;
+
+document.getElementById("resumoDemanda").innerHTML = `
+
+<b>Separadores Totais:</b>
+${totalSeparadores}
+
+<br><br>
+
+<b>Volume Planejado:</b>
+${volumeTotal.toLocaleString("pt-BR")}
+
+<br><br>
+
+<b>Capacidade CD:</b>
+${capacidade.toLocaleString("pt-BR")}
+
+<br><br>
+
+<b>Excesso:</b>
+${Math.max(0, excesso).toLocaleString("pt-BR")}
+
+<br><br>
+
+<b>Situação:</b>
+
+<span style="
+color:${corSituacao};
+font-weight:bold;
+font-size:22px;
+">
+${situacao}
+</span>
+
+<br><br>
+
+<b>Meta Individual:</b>
+${metaIndividual}
+
+<br><br>
+
+<b>Necessário:</b>
+
+<span style="
+color:#2563eb;
+font-size:22px;
+font-weight:bold;
+">
+${mediaNecessaria}
+ caixas/separador
+</span>
+
+<br><br>
+
+<b>Diferença:</b>
+
+<span style="
+color:${diferencaMeta > 0 ? '#dc2626' : '#16a34a'};
+font-weight:bold;
+">
+${diferencaMeta > 0 ? '+' : ''}
+${diferencaMeta}
+ caixas
+</span>
+
+
+
+`;
+
+}
+
+function salvarParametrosDemanda(){
+
+    const parametros = {
+
+        capacidadeCD:
+        Number(document.getElementById("capacidadeCD").value),
+
+        metaIndividual:
+        Number(document.getElementById("metaIndividual").value),
+
+        metaLoja:
+        Number(document.getElementById("metaLoja").value),
+
+        sepManha:
+        Number(document.getElementById("sepManha").value),
+
+        sepTarde:
+        Number(document.getElementById("sepTarde").value),
+
+        sepNoite:
+        Number(document.getElementById("sepNoite").value),
+
+        volManha:
+        Number(document.getElementById("volManha").value),
+
+        volTarde:
+        Number(document.getElementById("volTarde").value),
+
+        volNoite:
+        Number(document.getElementById("volNoite").value)
+
+    };
+
+    localStorage.setItem(
+        "parametrosDemanda",
+        JSON.stringify(parametros)
+    );
+
+    alert("✅ Parâmetros salvos com sucesso!");
+
+}
+
+function mostrarAbaDemanda(tipo){
+
+    const config =
+    document.getElementById("conteudoConfiguracao");
+
+    const analise =
+    document.getElementById("conteudoAnalise");
+
+    const abaConfig =
+    document.getElementById("abaConfiguracao");
+
+    const abaAnalise =
+    document.getElementById("abaAnalise");
+
+    if(tipo === "config"){
+
+        config.style.display = "block";
+        analise.style.display = "none";
+
+        abaConfig.style.borderBottom =
+        "3px solid #2563eb";
+
+        abaConfig.style.color =
+        "#2563eb";
+
+        abaAnalise.style.borderBottom =
+        "3px solid transparent";
+
+        abaAnalise.style.color =
+        "#6b7280";
+
+    }else{
+
+        config.style.display = "none";
+        analise.style.display = "block";
+
+        abaAnalise.style.borderBottom =
+        "3px solid #2563eb";
+
+        abaAnalise.style.color =
+        "#2563eb";
+
+        abaConfig.style.borderBottom =
+        "3px solid transparent";
+
+        abaConfig.style.color =
+        "#6b7280";
+
+        carregarAnaliseDemanda();
+    }
+}
+function carregarAnaliseDemanda(){
+
+    const capacidade =
+    Number(document.getElementById("capacidadeCD").value);
+
+    const meta =
+    Number(document.getElementById("metaIndividual").value);
+
+    const sepManha =
+    Number(document.getElementById("sepManha").value);
+
+    const sepTarde =
+    Number(document.getElementById("sepTarde").value);
+
+    const sepNoite =
+    Number(document.getElementById("sepNoite").value);
+
+    const volManha =
+    Number(document.getElementById("volManha").value);
+
+    const volTarde =
+    Number(document.getElementById("volTarde").value);
+
+    const volNoite =
+    Number(document.getElementById("volNoite").value);
+
+    const totalVolume =
+    volManha + volTarde + volNoite;
+
+    const totalSeparadores =
+    sepManha + sepTarde + sepNoite;
+
+    const necessario =
+    Math.round(totalVolume / totalSeparadores);
+
+    const excesso =
+    totalVolume - capacidade;
+
+    document.getElementById(
+        "painelAnaliseDemanda"
+    ).innerHTML = `
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Capacidade CD</h3>
+            <div class="valor azul">
+                ${capacidade.toLocaleString("pt-BR")}
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Volume Planejado</h3>
+            <div class="valor laranja">
+                ${totalVolume.toLocaleString("pt-BR")}
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Excesso</h3>
+            <div class="valor vermelho">
+                ${Math.max(0, excesso).toLocaleString("pt-BR")}
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Caixas por Separador</h3>
+            <div class="valor verde">
+                ${necessario}
+            </div>
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="secao">
+
+        <h3>🚨 Recomendação Operacional</h3>
+
+        ${
+            necessario > meta
+            ? `
+            <span style="
+                color:#dc2626;
+                font-size:20px;
+                font-weight:bold;
+            ">
+                🔴 Alta Demanda Detectada
+            </span>
+            `
+            : `
+            <span style="
+                color:#16a34a;
+                font-size:20px;
+                font-weight:bold;
+            ">
+                🟢 Operação Dentro da Meta
+            </span>
+            `
+        }
+
+</div>
+
+<br>
+
+<div class="secao">
+
+    <h3>🤖 Resumo do Paulinho</h3>
+
+<div style="
+    font-size:18px;
+    line-height:34px;
+">
+
+✅ Volume Planejado:
+<b>${totalVolume.toLocaleString("pt-BR")}</b> caixas.
+
+<br><br>
+
+✅ Capacidade do CD:
+<b>${capacidade.toLocaleString("pt-BR")}</b> caixas.
+
+<br><br>
+
+✅ Caixas por Separador:
+<b>${necessario}</b>
+
+<br><br>
+
+📦 Turno com maior carga:
+<b>${
+    Math.max(
+        Math.round(volManha/sepManha),
+        Math.round(volTarde/sepTarde),
+        Math.round(volNoite/sepNoite)
+    ) === Math.round(volManha/sepManha)
+    ? "MANHÃ"
+    : Math.max(
+        Math.round(volManha/sepManha),
+        Math.round(volTarde/sepTarde),
+        Math.round(volNoite/sepNoite)
+    ) === Math.round(volTarde/sepTarde)
+    ? "TARDE"
+    : "NOITE"
+}</b>
+
+<br><br>
+
+📊 Maior carga operacional:
+<b>${
+Math.max(
+    Math.round(volManha/sepManha),
+    Math.round(volTarde/sepTarde),
+    Math.round(volNoite/sepNoite)
+)
+}</b>
+caixas por separador.
+
+<br><br>
+
+${
+necessario > meta
+? "⚠️ Operação acima da meta configurada."
+: "✅ Operação dentro da meta configurada."
+}
+
+</div>
+
+<br>
+
+<div class="secao">
+
+<h3>📊 Cenário por Turno</h3>
+
+<table style="width:100%;">
+
+<tr>
+    <th>Turno</th>
+    <th>Volume</th>
+    <th>Separadores Presentes</th>
+    <th>Caixas/Separador</th>
+    <th>Status</th>
+</tr>
+
+<tr>
+    <td>Manhã</td>
+    <td>${volManha.toLocaleString("pt-BR")}</td>
+    <td>${sepManha}</td>
+    <td>${Math.round(volManha/sepManha)}</td>
+    <td>
+        ${
+            Math.round(volManha/sepManha) > meta
+            ? "🚨 Acima da Meta"
+            : "✅ Dentro da Meta"
+        }
+    </td>
+</tr>
+
+<tr>
+    <td>Tarde</td>
+    <td>${volTarde.toLocaleString("pt-BR")}</td>
+    <td>${sepTarde}</td>
+    <td>${Math.round(volTarde/sepTarde)}</td>
+    <td>
+        ${
+            Math.round(volTarde/sepTarde) > meta
+            ? "🚨 Acima da Meta"
+            : "✅ Dentro da Meta"
+        }
+    </td>
+</tr>
+
+<tr>
+    <td>Noite</td>
+    <td>${volNoite.toLocaleString("pt-BR")}</td>
+    <td>${sepNoite}</td>
+    <td>${Math.round(volNoite/sepNoite)}</td>
+    <td>
+        ${
+            Math.round(volNoite/sepNoite) > meta
+            ? "🚨 Acima da Meta"
+            : "✅ Dentro da Meta"
+        }
+    </td>
+</tr>
+
+</table>
+
+</div>
+`;
+
+}
+
+
+window.addEventListener("load",()=>{
+
+    setTimeout(()=>{
+
+        document.getElementById("loadingScreen")
+        .style.display = "none";
+
+        mostrarNotificacaoPaulinho();
+
+    },2500);
+
+});
+	
+</script>
+<!-- Modal Filtros -->
+<div id="modalFiltros" class="modal"></div>
+
+<!-- Modal Detalhe -->
+<div id="modalDetalhe" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Detalhes</h2>
+            <span onclick="fecharDetalhe()">&times;</span>
+        </div>
+
+        <div id="conteudoDetalhe" class="modal-body"></div>
+
+    </div>
+
+</div>
+
+<div id="painelPaulinho">
+
+    <div class="cabecalhoPaulinho">
+
+        <span>🤖 PAULINHO</span>
+
+        <button onclick="fecharPaulinho()">
+            ×
+        </button>
+
+    </div>
+
+<div id="chatPaulinho">
+
+    <div class="msgBot">
+        👋 Olá!<br><br>
+
+        Sou o Paulinho, seu assistente operacional.
+
+        Posso consultar:
+        <br><br>
+
+        🏪 Lojas<br>
+        📋 OT's<br>
+        👥 Filas<br>
+        📦 Setores<br>
+        ⏰ Deadlines<br>
+
+        <br>
+
+        Exemplo:
+        <br>
+
+        • Como está a loja B712?<br>
+        • Como está o Gustavo?<br>
+        • Qual o status da operação?<br>
+        • Mostre a OT 2173522
+    </div>
+
+</div>
+<div class="areaPergunta">
+
+    <input
+        type="text"
+        id="perguntaPaulinho"
+        placeholder="Digite sua pergunta..."
+        onkeypress="if(event.key==='Enter') enviarPerguntaPaulinho()"
+    >
+
+    <button onclick="enviarPerguntaPaulinho()">
+        ➤
+    </button>
+
+</div>
+
+    </div>
+
+</div>
+
+<div id="notificacaoPaulinho"></div>
+
+</body>
+</html>
+
+        
